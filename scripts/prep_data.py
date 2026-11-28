@@ -99,6 +99,16 @@ for k in ["seatoun_makahu", "seatoun_palmy_makahu", "makahu_poronui"]:
     r = json.load(open(D / f"drive_{k}.json"))["routes"][0]
     out["drive"][k] = {"km": round(r["distance"]/1000), "min": round(r["duration"]/60),
                        "coords": [[round(x, 4), round(y, 4)] for x, y in thin(r["geometry"]["coordinates"], 0.3)]}
+# Car 2 starts in Levin and joins Car 1 in Palmerston North: keep only the Levin -> Palmy lead-in
+# (the Palmy -> Makahu stretch is already drawn by seatoun_palmy_makahu).
+r = json.load(open(D / "drive_levin_palmy_makahu.json"))["routes"][0]
+PALMY = [175.611021, -40.356028]
+pts = r["geometry"]["coordinates"]
+j = min(range(len(pts)), key=lambda n: hav(pts[n], PALMY))
+leg = r["legs"][0]
+out["drive"]["levin_palmy"] = {"km": round(leg["distance"]/1000), "min": round(leg["duration"]/60),
+                               "coords": [[round(x, 4), round(y, 4)] for x, y in thin(pts[:j+1], 0.3)]}
+out["drive"]["levin_palmy_makahu"] = {"km": round(r["distance"]/1000), "min": round(r["duration"]/60), "coords": []}
 json.dump(out, open(D / "trip_geo.json", "w"), separators=(",", ":"))
 for k, v in out["walk"].items():
     print(k, {kk: vv for kk, vv in v.items() if kk != "coords"}, len(v["coords"]))

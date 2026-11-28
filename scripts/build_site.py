@@ -34,7 +34,8 @@ URLS = {
 POINTS = [
     # id, name, lat, lon, kind, note
     ("seatoun", "Seatoun (Car 1 leaves)", -41.3260, 174.8320, "town", "Tom K, Henry, Jonathan and Gils"),
-    ("palmy", "Palmerston North (pick up Leo)", -40.3560, 175.6110, "town", "Car 2 collects Leo"),
+    ("levin", "Levin (Car 2 leaves)", -40.6218, 175.2864, "town", "Tom N, Kahu and Tane. Drives to Palmerston North to meet Car 1."),
+    ("palmy", "Palmerston North (cars meet, pick up Leo)", -40.3560, 175.6110, "town", "Car 2 arrives from Levin, Car 1 from Seatoun: aim to join up here, collect Leo and drive on together."),
     ("napier", "Napier", -39.4928, 176.9120, "town", "Fuel, food and supplies; about 1 h 15 from Makahu Saddle. Option for Friday night."),
     ("taupo", "Taupō", -38.6857, 176.0702, "town", "Nearest town to the Poronui start, on the Napier–Taupō road (SH5)."),
     ("makahu", "Makahu Saddle car park", -39.2869, 176.4078, "car", "Cars wait here all week. Merv collects us at 10:00 on Sat 12 Dec; Kate meets us here on Wed 16 Dec."),
