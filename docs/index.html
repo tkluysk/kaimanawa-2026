@@ -100,7 +100,7 @@
   </div>
 </header>
 <nav>
-  <a href="#map-sec">Map</a><a href="#schedule">Schedule</a><a href="#days">Day by day</a><a href="#transport">Transport</a><a href="#todo">To sort</a><a href="#notes">Safety &amp; links</a>
+  <a href="#map-sec">Map</a><a href="#schedule">Schedule</a><a href="#days">Day by day</a><a href="#transport">Transport</a><a href="#weather">Weather</a><a href="#todo">To sort</a><a href="#notes">Safety &amp; links</a>
 </nav>
 <main>
 
@@ -156,6 +156,62 @@
   </div>
 </section>
 
+<section id="weather">
+  <h2>Weather &amp; DOC warnings</h2>
+  <div class="card">
+    <h3>Forecast</h3>
+    <p class="muted" id="wx-stamp">Snapshot from Sun 6 Dec (Open-Meteo, best-match model). Updates itself from Open-Meteo when this page loads. Beyond about 5 days out it is a guide only: check MetService and Windy again in the last 2 days.</p>
+    <div style="overflow-x:auto">
+      <table id="wx-table">
+        <thead>
+          <tr><th rowspan="2">Day</th><th colspan="3">Bush level (about 900 m, Oamaru Hut area)</th><th colspan="3">Kaweka J tops (about 1700 m)</th></tr>
+          <tr><th>Temp °C</th><th>Rain mm (chance)</th><th>Gusts km/h</th><th>Temp °C</th><th>Rain mm (chance)</th><th>Gusts km/h</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="warn" id="wx-flags">
+      <b>What the forecast says (6 Dec)</b>
+      <ul style="margin:4px 0 0;padding-left:18px">
+        <li><b>This week:</b> unsettled, with a front on <b>Thu 10 Dec</b> (about 15 mm in the bush, 7 mm on the tops, gusts 94 km/h and about 120 km/h on the tops). It clears from Fri 11 Dec, so the rivers get roughly 1 to 2 days to drop before we reach the Mohaka (day 1) and the Ngaruroro (day 2). Check FlowRate on Fri 11 and Sat 12 morning.</li>
+        <li><b>Sat 12 to Mon 14 Dec (days 1 to 3):</b> dry and mild: highs 17 to 19 °C in the bush, lows 9 °C, little or no rain, gusts 54 to 67 km/h. On Mon 14 (day 3) light rain is possible (5 mm).</li>
+        <li><b>Tue 15 Dec (day 4, Harkness to Venison Tops)</b>: the one to watch. About <b>24 mm of rain with thunderstorms</b> shows at both points, and the tops stay at 8 to 13 °C. Wed 16 (day 5, over Kaweka J) has showers and gusts of about <b>97 km/h</b> on the tops. A decision point on the morning of day 4, and again at Venison Tops on day 5. Huts at Venison Tops, Mangaturutu and Ballard are the shelter options.</li>
+        <li>Models disagree on the rain chance for Tue 15 (23 to 35 %) but agree on the amount, and this is 9 to 10 days out, so expect it to move.</li>
+      </ul>
+    </div>
+
+    <h3 style="margin-top:14px">What this time of year is usually like</h3>
+    <p class="muted">12 to 16 Dec in each of 2015 to 2025 (55 days), from the ERA5 reanalysis via Open-Meteo, adjusted to the height of each point. It is modelled data on a grid of roughly 10 to 25 km, not station readings, and ranges tend to be underestimated in the mountains.</p>
+    <table>
+      <thead><tr><th></th><th>Bush (about 900 m)</th><th>Kaweka J tops (about 1700 m)</th></tr></thead>
+      <tbody>
+        <tr><td>Daytime high</td><td>17.6 °C on average (12 to 24)</td><td>12.7 °C on average (6 to 22)</td></tr>
+        <tr><td>Overnight low</td><td>7.8 °C on average (2 to 13)</td><td>2.7 °C on average (−4 to 8)</td></tr>
+        <tr><td>Chance of rain on a given day</td><td>44 % of days with 1 mm or more; 33 % with 5 mm or more; 4 % with 20 mm or more</td><td>47 % of days with 1 mm or more; 27 % with 5 mm or more; 9 % with 20 mm or more</td></tr>
+        <tr><td>Whole 5 days dry</td><td>2 years out of 11</td><td>0 out of 11</td></tr>
+        <tr><td>Wet spell (50 mm or more over the 5 days)</td><td>1 year out of 11</td><td>2 years out of 11</td></tr>
+        <tr><td>Wind gusts</td><td>48 km/h on average; the windiest tenth of days reach 66 or more</td><td>57 km/h on average; gusts of 60 or more on 44 % of days; the windiest tenth reach 84 or more (highest 104)</td></tr>
+      </tbody>
+    </table>
+    <p><b>In short:</b> expect mild days, cold nights near freezing on the tops, and rain on about half the days. A whole dry week is the exception, so plan on at least one wet day, and don't plan on a dry river on the days after rain. Sudden southerly changes can bring snow showers to the tops even in December: <a href="https://www.doc.govt.nz/parks-and-recreation/places-to-go/hawkes-bay/places/kaweka-forest-park/things-to-do/huts/venison-tops-hut-tira-lodge/">DOC</a> notes brief snowfalls at Venison Tops (1430 m) in cold southerlies and strong north-westerlies, and says on the <a href="https://www.doc.govt.nz/parks-and-recreation/places-to-go/hawkes-bay/places/kaweka-forest-park/things-to-do/huts/makahu-saddle-hut/">Makahu Saddle Hut</a> page that winds above 180 km/h on the tops are not uncommon.</p>
+
+    <h3 style="margin-top:14px">DOC alerts and warnings</h3>
+    <p class="muted">Checked on 6 Dec against the DOC pages for both parks, the tracks and the huts on the route. <b>No closure, alert or fire-season notice was shown</b> for anything on the route, but none of the pages are dated, and the park-level pages were cut off, so the live alert boxes weren't seen. Before leaving, check the alerts on the <a href="https://www.doc.govt.nz/parks-and-recreation/places-to-go/central-north-island/places/kaimanawa-forest-park/">Kaimanawa</a> and <a href="https://www.doc.govt.nz/parks-and-recreation/places-to-go/hawkes-bay/places/kaweka-forest-park/">Kaweka</a> park pages, or call the DOC Tūrangi (Kaimanawa) and Hawke's Bay (Kaweka) offices.</p>
+    <ul>
+      <li><b>Venison Tops Hut water tap is broken</b> (see the To sort list): crew due 14 Dec. The hut uses a rainwater tank, so a wet week helps. Filter whatever you drink.</li>
+      <li><b>Mohaka River at Oamaru Hut</b> (day 1): DOC says take care crossing during and after heavy rain.</li>
+      <li><b>Upper Kaipō River</b> (the Oamaru to Boyd section, days 1 and 2): numerous river crossings and log jams; DOC calls it a time-consuming section. Add time if the rivers are up.</li>
+      <li><b>Ngaruroro ford near Tussock Hut</b> (day 3): DOC says check it is safe after heavy rain. Gauge: over 20 cumecs is too high.</li>
+      <li><b>Kaweka tops</b> (days 4 and 5): DOC warns of sudden weather changes, whiteouts, gale-force north-westerlies and very cold southerly changes; caution in adverse weather.</li>
+      <li><b>Poronui Station</b>: no hunting or mountain bikes as a condition of access; hunters must remove rifle bolts. Stay on the poled route.</li>
+      <li><b>Water at huts</b>: rainwater tanks at Harkness, Venison Tops and Tussock (also a stream); stream water at Makahu Saddle Hut; Boyd Hut has a tap fed from tanks behind the hut. Filter everything.</li>
+      <li><b>Not on our route, but don't plan to use them as exits</b>: DOC lists the Mackintosh car park and Castle Rock Road as closed for forestry work, and the Lawrence swing bridge as removed.</li>
+      <li><b>Maps:</b> Te Iringa Hut burnt down and isn't being replaced; it may still be on older maps.</li>
+    </ul>
+    <p class="muted">Sources: <a href="https://open-meteo.com/">Open-Meteo</a> forecast and historical APIs; the DOC pages linked in <a href="#notes">Safety &amp; links</a>.</p>
+  </div>
+</section>
+
 <section id="todo">
   <h2>To sort</h2>
   <div class="card">
@@ -165,7 +221,7 @@
       <li><span class="pill">open</span> <a href="https://www.doc.govt.nz/parks-and-recreation/places-to-stay/stay-in-a-hut/booking-and-paying/backcountry-hut-tickets/">Hut passes</a>: Tom N to buy for everyone, 2 nights. $15 per adult and $7.50 per youth (5 to 17) per night.</li>
       <li><span class="pill">open</span> Car 1 and Car 2: drive up Friday night, or leave Seatoun at 3:30 and Levin at 4:45 on Saturday and meet in Palmerston North at about 05:35?</li>
       <li><span class="pill">open</span> Tell Kate the expected finish: Makahu Saddle around 13:30 to 15:00 on Wed 16 Dec.</li>
-      <li><span class="pill">open</span> Check the forecast and river levels in the last few days: FlowRate for the <a href="https://flowrate.co.nz/river/mohaka-river/poronui-station">Mohaka at Poronui Station</a> and the <a href="https://flowrate.co.nz/river/ngaruroro-river/kuripapango">Ngaruroro at Kuripapango</a>, where over 20 cumecs is too high; and wind on the Kaweka tops.</li>
+      <li><span class="pill">open</span> Check the <a href="#weather">forecast</a> (day 4, Tue 15 Dec, shows heavy rain) and river levels in the last few days:FlowRate for the <a href="https://flowrate.co.nz/river/mohaka-river/poronui-station">Mohaka at Poronui Station</a> and the <a href="https://flowrate.co.nz/river/ngaruroro-river/kuripapango">Ngaruroro at Kuripapango</a>, where over 20 cumecs is too high; and wind on the Kaweka tops.</li>
       <li><span class="pill ok">in hand</span> Venison Tops Hut water tap is broken: DOC (called 28 Nov) has a crew due to fix it on 14 Dec. Fallback: lift the tank lid and reach in.</li>
     </ul>
     <h3 style="margin-top:12px">Gear to sort</h3>
@@ -421,6 +477,61 @@ document.getElementById("daycards").innerHTML = DAYS.map(d => {
     <div class="warn">${d.warn}</div>
   </div>`;
 }).join("");
+</script>
+<script>
+// Weather table: snapshot taken Sun 6 Dec 2026, replaced by a live Open-Meteo forecast when it loads.
+// Each row: [date, bush lo, bush hi, bush mm, bush %, bush gust, tops lo, tops hi, tops mm, tops %, tops gust, thunder]
+(function () {
+  const snap = [
+    ["2026-12-06", 10.2, 17.8, 4.0, 100, 62, 6.3, 16.0, 0.1, 2, 89, 0],
+    ["2026-12-07", 8.7, 19.2, 0.6, 40, 59, 5.6, 18.9, 0.1, 3, 90, 0],
+    ["2026-12-08", 11.2, 18.1, 5.5, 74, 76, 6.1, 14.3, 2.9, 59, 91, 0],
+    ["2026-12-09", 5.3, 16.5, 3.2, 67, 45, 0.8, 14.2, 3.2, 65, 51, 0],
+    ["2026-12-10", 8.1, 15.5, 14.7, 79, 94, 3.2, 11.2, 7.5, 72, 124, 0],
+    ["2026-12-11", 9.3, 18.5, 0.3, 55, 71, 4.6, 14.4, 0.0, 37, 94, 0],
+    ["2026-12-12", 8.9, 17.3, 0.6, 29, 58, 4.1, 14.1, 0.0, 22, 66, 0],
+    ["2026-12-13", 8.8, 18.9, 0.0, 8, 54, 4.2, 17.0, 0.0, 16, 80, 0],
+    ["2026-12-14", 8.8, 18.2, 4.8, 9, 67, 3.3, 14.6, 1.6, 22, 83, 0],
+    ["2026-12-15", 13.0, 16.6, 24.2, 35, 65, 8.2, 12.7, 24.8, 23, 81, 1],
+    ["2026-12-16", 9.2, 17.4, 10.4, 53, 81, 3.2, 13.5, 4.2, 51, 97, 1]
+  ];
+  const tripDays = { "2026-12-12": 1, "2026-12-13": 2, "2026-12-14": 3, "2026-12-15": 4, "2026-12-16": 5 };
+  const tbody = document.querySelector("#wx-table tbody");
+  const fmtDay = iso => new Date(iso + "T12:00:00Z").toLocaleDateString("en-NZ", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+  const r0 = x => Math.round(x);
+  const mm = x => x < 0.5 ? "0" : x < 10 ? x.toFixed(1).replace(/\.0$/, "") : String(r0(x));
+  function render(rows) {
+    tbody.innerHTML = rows.map(r => {
+      const n = tripDays[r[0]];
+      const tag = n ? `<span class="daytag" style="background:var(--d${n})">Day ${n}</span>` : "";
+      const wet = x => x >= 10 ? ' style="font-weight:700;color:var(--warn)"' : "";
+      const windy = x => x >= 80 ? ' style="font-weight:700;color:var(--warn)"' : "";
+      const bolt = r[11] ? " ⚡" : "";
+      return `<tr${n ? ' style="background:#f3f8f4"' : ""}><td>${tag}${fmtDay(r[0])}</td>` +
+        `<td>${r0(r[1])} to ${r0(r[2])}</td><td${wet(r[3])}>${mm(r[3])} (${r0(r[4])} %)${bolt}</td><td${windy(r[5])}>${r0(r[5])}</td>` +
+        `<td>${r0(r[6])} to ${r0(r[7])}</td><td${wet(r[8])}>${mm(r[8])} (${r0(r[9])} %)${bolt}</td><td${windy(r[10])}>${r0(r[10])}</td></tr>`;
+    }).join("");
+  }
+  render(snap);
+
+  const daily = "temperature_2m_min,temperature_2m_max,precipitation_sum,precipitation_probability_max,wind_gusts_10m_max,weather_code";
+  const url = "https://api.open-meteo.com/v1/forecast?latitude=-39.02,-39.276&longitude=176.38,176.382&elevation=900,1700" +
+    "&timezone=Pacific%2FAuckland&forecast_days=16&daily=" + daily;
+  fetch(url).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => {
+    const [a, b] = j;
+    const today = new Date().toLocaleDateString("en-CA", { timeZone: "Pacific/Auckland" });
+    const rows = a.daily.time.map((t, i) => [t,
+      a.daily.temperature_2m_min[i], a.daily.temperature_2m_max[i], a.daily.precipitation_sum[i], a.daily.precipitation_probability_max[i], a.daily.wind_gusts_10m_max[i],
+      b.daily.temperature_2m_min[i], b.daily.temperature_2m_max[i], b.daily.precipitation_sum[i], b.daily.precipitation_probability_max[i], b.daily.wind_gusts_10m_max[i],
+      (a.daily.weather_code[i] >= 95 || b.daily.weather_code[i] >= 95) ? 1 : 0
+    ]).filter(r => r[0] >= today && r[0] <= "2026-12-16");
+    if (!rows.length) return;
+    render(rows);
+    document.getElementById("wx-stamp").textContent = "Live forecast from Open-Meteo (best-match model), loaded " +
+      new Date().toLocaleString("en-NZ", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Pacific/Auckland" }) +
+      ". Beyond about 5 days out it is a guide only: check MetService and Windy again in the last 2 days. The notes below were written from the 6 Dec forecast.";
+  }).catch(() => {});
+})();
 </script>
 </body>
 </html>
