@@ -49,7 +49,7 @@ POINTS = [
     ("ford_ngaawapurua", "Stream crossings: Ngaawapurua Stream", -39.1958, 176.2296, "ford", "Day 3, the last 3 km into Harkness Hut: about 30 crossings through scrub. Easy at normal flow. No gauge on the stream; the Ngaruroro at Kuripapango shows how wet the catchment is."),
     ("ford_harkness", "Stream crossings past Harkness Hut", -39.1954, 176.2430, "ford", "Start of day 4: five crossings in the first 600 m before the climb. Same stream system as day 3."),
     ("tussock", "Tussock Hut", -39.1656, 176.2153, "hut", "Lunch or morning-tea stop on day 3, at the top of the climb from the Ngaruroro."),
-    ("harkness", "Harkness Hut", -39.1955, 176.2392, "camp", "Night 3 (Mon 14 Dec). Wood stove, rain tank, long drop."),
+    ("harkness", "Harkness Hut", -39.1955, 176.2392, "camp", "Night 3 (Mon 14 Dec), Tane's birthday: chocolate pudding. Wood stove, rain tank, long drop."),
     ("venison", "Venison Tops Hut (Tira Lodge)", -39.2472, 176.3217, "camp", "Night 4 (Tue 15 Dec). On the edge of the Kaweka tops. DOC alert: broken water tap; a crew is due to fix it on 14 Dec. If it isn't fixed, take the tank lid off and reach in."),
     ("kawekaj", "Kaweka J, 1724 m", -39.2762, 176.3819, "peak", "Highest point of the trip; memorial cairn. Exposed tops."),
     ("tepuke", "Te Pukeohikarua (Te Puke) Hut", -39.1935, 176.2766, "hut", "Day 4 passes here after about 4 km: a good first break."),
