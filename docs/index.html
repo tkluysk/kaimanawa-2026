@@ -233,6 +233,7 @@
       <li><span class="pill">urgent</span> <b>Tent for Leo</b>: Kate's tents are probably not up to it and too heavy. Borrow or hire a light 1–2 person tent, or find him room in someone else's.</li>
       <li><span class="pill">open</span> <b>Topo maps</b>: three NZTopo50 sheets cover the route: <a href="https://www.bivouac.co.nz/topo50-bh36-motutere.html">BH36 Motutere</a> (Boyd Hut and the Ngaruroro camp), <a href="https://www.bivouac.co.nz/topo50-bh37-rangitaiki.html">BH37 Rangitaiki</a> (start to Oamaru, Tussock Hut) and <a href="https://www.bivouac.co.nz/topo50-bj37-kuripapango.html">BJ37 Kuripapango</a> (Harkness, Venison Tops, Kaweka J, Makahu Saddle). About $8 each at Bivouac or <a href="https://mapworld.co.nz/products/bh37-rangitaiki">Mapworld</a>; one set per car, so either half of the group can navigate alone. Days 2 and 3 run along the sheet joins, so also print an A3 strip of each day from <a href="https://www.topomap.co.nz/">topomap.co.nz</a> (free). No current single recreation map covers the route. Keep them in a map case or ziplock bags for the crossings, and put an offline Topo50 app on a couple of phones as backup (<a href="https://apps.apple.com/nz/app/nz-topo-map/id1118802893">NZ Topo Map</a>, Topo GPS or Gaia GPS).</li>
       <li><span class="pill">open</span> Tents, stoves and fuel for 4 nights, gaiters for the Ngaawapurua scrub.</li>
+      <li><span class="pill">open</span> <b>Energy food for days 4 and 5</b> (Tom N): both are real tough, probably 8 h each and longer for a large group. Everyone keeps some snacks back in the pack for them. Days 1 to 3 are the easy ones: mostly flat along rivers with the odd saddle.</li>
     </ul>
   </div>
 </section>
@@ -255,8 +256,9 @@
       <li><b>River crossings</b> (also in the schedule and on each day's elevation profile): Oamaru/Kaipō on day 1 just before Oamaru Hut, side streams on day 2, the Ngaruroro about 2 km past Boyd Hut at the end of day 2 (usually below knee deep, floods quickly after rain), about 30 Ngaawapurua crossings in the last 3 km of day 3, and five more in the first 600 m of day 4. If a river is up, wait; don't cross.</li>
       <li><b>River levels</b>: watch FlowRate in the days before: <a href="https://flowrate.co.nz/river/mohaka-river/poronui-station"><b>Mohaka at Poronui Station</b></a> (day 1) and <a href="https://flowrate.co.nz/river/ngaruroro-river/kuripapango"><b>Ngaruroro at Kuripapango</b></a> (days 2 to 4). The crossings are marked ≈ on the map. Rule of thumb: <b>over 20 cumecs is too high</b>. For comparison, on 28 Nov they were 2.9 and 7.5.</li>
       <li><b>Kaweka tops</b> (days 4 and 5) are exposed above the bushline. Don't cross in strong wind or poor visibility; huts at Venison Tops, Mangaturutu and Ballard are nearby for shelter.</li>
+      <li id="bailout"><b>Easier way out (bail-out): Mangaturutu Hut to Te Puia and out to Mangatutu</b> (Tom N). Drop down from <a href="https://www.doc.govt.nz/parks-and-recreation/places-to-go/hawkes-bay/places/kaweka-forest-park/things-to-do/huts/mangaturutu-hut/">Mangaturutu Hut</a> instead of finishing the tops. <b>The cars are at Makahu Saddle, not at Mangatutu</b>, so two people would have to hitch or walk round to the other road end to fetch them, and the rest wait. I haven't worked out that distance or the time; sort it before relying on it. Worth deciding on the morning of day 4 or at Venison Tops on day 5, especially if Wed 16 comes in wet and windy.</li>
       <li>Hunters use these huts; wear something bright.</li>
-      <li><b>AllTrails list</b>, from the group chat: <a href="https://www.alltrails.com/lists/kaimanawa-kaweka-traverse-9abd7a0">Kaimanawa–Kaweka traverse</a>.</li>
+      <li><b>AllTrails</b>: Tom N's maps show each day's distance and climb, and there's a <a href="https://www.alltrails.com/lists/kaimanawa-kaweka-traverse-9abd7a0">Kaimanawa–Kaweka traverse list</a>.</li>
     </ul>
     <h3 style="margin-top:12px">DOC pages</h3>
     <ul>
@@ -326,12 +328,12 @@ const DAYS = [
     plan: [["07:30", "Early start from Harkness Hut"], ["07:45", "<span class=\"xing\">≈ Stream crossings:</span> five crossings in the first 600 m, before the climb starts. Wet feet early, so boots on and gaiters ready"], ["11:30", "Lunch on the climb"], ["15:00", "Arrive at Venison Tops Hut (Tira Lodge), set up camp"]],
     fords: [{ pt: "ford_harkness", short: "5 crossings", first: 0.6 }],
     text: "The big climbing day: about 1,000 m up from the Ngaawapurua valley, past Te Pukeohikarua (Te Puke) Hut after about 4 km (DOC: 2.5–3 h from Harkness), then over the tops to Venison Tops Hut. Start early and keep the snacks coming.",
-    warn: "Longest climb of the trip. Last few hours are on open tops: check the weather before committing.<br>DOC alert at Venison Tops Hut: the water tap is broken. A DOC crew is due to fix it on 14 Dec, the day before we arrive; if it isn't fixed, take the lid off the tank and reach in (and filter it)." },
+    warn: "Longest climb of the trip. Tom N expects days 4 and 5 to be real tough, probably 8 h each and longer for a big group: save some energy food for them. Last few hours are on open tops: check the weather before committing. Easier option if it's too much: <a href=\"#bailout\">drop out via Mangaturutu Hut</a>.<br>DOC alert at Venison Tops Hut: the water tap is broken. A DOC crew is due to fix it on 14 Dec, the day before we arrive; if it isn't fixed, take the lid off the tank and reach in (and filter it)." },
   { id: "d5", n: 5, date: "Wed 16 Dec", title: "Venison Tops → Kaweka J → Makahu Saddle", color: "--d5", docs: ["venison", "dominie", "makahu", "kaw"], est: "6–7 h", doc: "DOC: Makahu Saddle to Tira Lodge 6.5–8 h (the other way, uphill)",
     plan: [["07:30", "Leave Venison Tops Hut"], ["12:00", "Kaweka J (1724 m), memorial cairn, lunch and photos"], ["14:00", "Down Makahu Spur (about 700 m in 3.5 km) to the car park: Kate and the cars"], ["14:30", "Drive home; Wellington around 20:30 to 21:30"]],
     text: "Along the Kaweka tops past North Kaweka to Kaweka J, the highest point in the range, then a long steep descent of about 1,200 m down Makahu Spur past Dominie Bivvy to Makahu Saddle.",
     fords: [],
-    warn: "Most of the morning, about 10 km, is on exposed tops. No crossing in strong wind or cloud: wait at the hut. The descent is steep on tired knees; poles help." },
+    warn: "Most of the morning, about 10 km, is on exposed tops. No crossing in strong wind or cloud: wait at the hut. The descent is steep on tired knees; poles help. Another tough day, probably 8 h or more for a big group, so keep energy food for it. The <a href=\"#bailout\">Mangaturutu Hut exit</a> is the easier way out." },
 ];
 
 // ---- stats ----
