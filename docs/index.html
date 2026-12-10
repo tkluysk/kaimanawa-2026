@@ -94,6 +94,17 @@
   .jn i { position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; transform: rotate(45deg); border: 1.5px solid #fff; background: rgba(0,0,0,.35); box-shadow: 0 0 2px #000; }
   .jn span { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); margin-left: 5px; font: 600 .66rem/1 system-ui, sans-serif; color: #fff; text-shadow: 0 0 2px #000, 0 0 3px #000, 0 0 3px #000; white-space: nowrap; display: none; }
   .zj .jn span { display: block; }
+  #map-sec.fs { position: fixed; inset: 0; z-index: 3000; margin: 0; padding: 8px; height: 100vh; height: 100dvh; background: var(--bg); display: flex; flex-direction: column; overflow: hidden; }
+  #map-sec.fs > h2, #map-sec.fs > p.muted, #map-sec.fs > .btn { display: none; }
+  #map-sec.fs .chips { margin: 0 0 6px; flex: none; }
+  #map-sec.fs #map { flex: 1; height: auto; min-height: 0; }
+  #map-sec.fs .legend { flex: none; margin-top: 6px !important; max-height: 5.5em; overflow: auto; }
+  body.fs-open { overflow: hidden; }
+  .fs-btn { font: 700 18px/30px system-ui, sans-serif !important; text-align: center; cursor: pointer; }
+  .mk.st { filter: drop-shadow(0 1px 2px rgba(0,0,0,.7)); }
+  .mk.st .stn { position: absolute; left: -6px; top: -6px; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 2px solid var(--c); color: var(--c); font: 800 .66rem/12px system-ui, sans-serif; text-align: center; }
+  .mk.st .stl { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); margin-left: 4px; display: none; background: #fff; border: 2px solid var(--c); color: var(--c); font: 800 .72rem/1 system-ui, sans-serif; padding: 3px 7px; border-radius: 999px; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,.5); }
+  .zm .mk.st .stl { display: block; }
   .leaflet-popup-content { font-size: .92rem; }
   .town-label { font-weight: 700; font-size: .9rem; background: rgba(255,255,255,.9); border: 0; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
   @media (max-width: 560px) {
@@ -129,7 +140,7 @@
   <div id="map" role="region" aria-label="Trip map"></div>
   <div class="legend" style="margin-top:8px">
     <span style="--c:var(--d1)" data-day="d1">Day 1</span><span style="--c:var(--d2)" data-day="d2">Day 2</span><span style="--c:var(--d3)" data-day="d3">Day 3</span><span style="--c:var(--d4)" data-day="d4">Day 4</span><span style="--c:var(--d5)" data-day="d5">Day 5</span>
-    <span class="ford-key">≈ River crossing (tap for its river level)</span><span class="dash" style="--c:var(--car)">Our cars</span><span class="dash" style="--c:var(--merv)">Merv's van</span><span class="dash" style="--c:var(--bail)">Bail-out walk (optional)</span><span class="dash" style="--c:var(--alt)">Other DOC tracks nearby (possible detours; not our route)</span><span class="ford-key" style="color:#8a5a1e">⌂ hut: the number is its bunks (small pale ones are other huts nearby)</span><span class="ford-key" style="color:#5b3b8c">▲ peak and its height</span><span class="ford-key" style="color:#1f6b37">▲ camp</span><span class="ford-key" style="color:#555">◇ trail junction and its height (zoom in)</span>
+    <span class="ford-key">≈ River crossing (tap for its river level)</span><span class="dash" style="--c:var(--car)">Our cars</span><span class="dash" style="--c:var(--merv)">Merv's van</span><span class="dash" style="--c:var(--bail)">Bail-out walk (optional)</span><span class="dash" style="--c:var(--alt)">Other DOC tracks nearby (possible detours; not our route)</span><span class="ford-key" style="color:#8a5a1e">⌂ hut: the number is its bunks (small pale ones are other huts nearby)</span><span class="ford-key" style="color:#5b3b8c">▲ peak and its height</span><span class="ford-key" style="color:#1f6b37"><b>Big green tent = a camp night</b></span><span class="ford-key" style="color:#8a5a1e"><b>Big brown house = a hut night</b></span><span class="ford-key" style="color:#3d5a80"><b>Big blue house = the Napier Airbnb</b></span> (the number is the night)<span class="ford-key" style="color:#555">◇ trail junction and its height (zoom in)</span>
   </div>
   <p class="muted">Tracks are routed along OpenStreetMap paths, so treat them as a guide and navigate by the poles, markers and a paper map. No phone coverage on the track: download the GPX or an offline map before leaving.</p>
   <a class="btn" href="kaimanawa-kaweka-2026.gpx" download>Download GPX (all 5 days, plus the bail-out)</a>
@@ -455,13 +466,27 @@ function mkIcon(kind, extra, cls, color, size) {
     html: `<div class="mk ${cls || ""}">${pict[kind](color || KCOL[kind], sz)}${extra || ""}</div>` });
 }
 const bunkTag = n => n ? `<span class="bk">${n}</span>` : "";
+// The intended overnight places: bigger, with the night number and clearly a camp (tent) or a hut (house)
+const STAYS = {
+  napier: { n: "", t: "Airbnb", label: "Fri · Airbnb" },
+  camp1: { n: 1, t: "Camp", label: "Night 1 · Camp" },
+  camp2: { n: 2, t: "Camp", label: "Night 2 · Camp" },
+  harkness: { n: 3, t: "Hut", label: "Night 3 · Hut" },
+  venison: { n: 4, t: "Hut", label: "Night 4 · Hut" },
+};
+function stayIcon(st, bunks) {
+  const hut = st.t !== "Camp", col = st.t === "Hut" ? "#8a5a1e" : st.t === "Airbnb" ? "#3d5a80" : "#1f6b37", sz = 32;
+  return L.divIcon({ className: "", iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2], popupAnchor: [0, -sz / 2],
+    html: `<div class="mk st" style="--c:${col}">${pict[hut ? "hut" : "camp"](col, sz)}${st.n ? `<span class="stn">${st.n}</span>` : ""}<span class="stl">${st.label}${bunks ? " · " + bunks + " bunks" : ""}</span></div>` });
+}
 const markers = L.featureGroup().addTo(map);
 T.points.forEach(p => {
   if (p.kind === "peak") return; // drawn with the other peaks below
   const extra = p.kind === "hut" || p.kind === "camp" ? bunkTag(p.bunks) : "";
-  const m = L.marker([p.lat, p.lon], { icon: mkIcon(p.kind, extra), title: p.name })
+  const st = STAYS[p.id];
+  const m = L.marker([p.lat, p.lon], { icon: st ? stayIcon(st, p.bunks) : mkIcon(p.kind, extra), title: p.name, zIndexOffset: st ? 800 : 0 })
     .bindPopup(`<b>${p.name}</b>${p.bunks ? ` · ${p.bunks} bunks` : ""}<br>${p.note}` + (p.url ? `<br><a href="${p.url}" target="_blank" rel="noopener">${p.link || "DOC page"}</a>` : "")).addTo(markers);
-  if (p.id === "napier" || p.id === "taupo") m.bindTooltip(p.name, { permanent: true, direction: "right", offset: [8, 0], className: "town-label" });
+  if (p.id === "napier" || p.id === "taupo") m.bindTooltip(p.name, { permanent: true, direction: p.id === "napier" ? "left" : "right", offset: [p.id === "napier" ? -18 : 8, 0], className: "town-label" });
 });
 // Peaks near the route with their heights (OpenStreetMap), and the heights at trail junctions.
 const peakLayer = L.layerGroup().addTo(map);
@@ -547,6 +572,32 @@ loc.onclick = () => map.locate({ setView: true, maxZoom: 15 });
 chips.appendChild(loc);
 map.on("locationfound", e => L.circleMarker(e.latlng, { radius: 8, color: "#1f5f8b", fillOpacity: .8 }).addTo(map).bindPopup("You are here").openPopup());
 map.on("locationerror", () => alert("Couldn't get your location."));
+
+// ---- full screen map (the whole map section, so the chips and legend stay usable) ----
+const mapSec = document.getElementById("map-sec");
+let fsBtn;
+function setFullscreen(on) {
+  mapSec.classList.toggle("fs", on);
+  document.body.classList.toggle("fs-open", on);
+  if (fsBtn) { fsBtn.textContent = on ? "✕" : "⛶"; fsBtn.title = on ? "Exit full screen (Esc)" : "Full screen map"; fsBtn.setAttribute("aria-label", fsBtn.title); }
+  if (on && mapSec.requestFullscreen && !document.fullscreenElement) mapSec.requestFullscreen().catch(() => {});
+  if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  setTimeout(() => map.invalidateSize(), 60);
+}
+L.Control.FullScreen = L.Control.extend({
+  options: { position: "topleft" },
+  onAdd() {
+    const bar = L.DomUtil.create("div", "leaflet-bar leaflet-control");
+    fsBtn = L.DomUtil.create("a", "fs-btn", bar);
+    fsBtn.href = "#"; fsBtn.role = "button"; fsBtn.textContent = "⛶"; fsBtn.title = "Full screen map"; fsBtn.setAttribute("aria-label", "Full screen map");
+    L.DomEvent.disableClickPropagation(bar);
+    L.DomEvent.on(fsBtn, "click", e => { L.DomEvent.preventDefault(e); setFullscreen(!mapSec.classList.contains("fs")); });
+    return bar;
+  }
+});
+new L.Control.FullScreen().addTo(map);
+document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && mapSec.classList.contains("fs")) setFullscreen(false); else setTimeout(() => map.invalidateSize(), 60); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && mapSec.classList.contains("fs")) setFullscreen(false); });
 
 // ---- schedule ----
 const sched = document.getElementById("sched");
