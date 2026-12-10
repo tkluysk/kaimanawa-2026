@@ -62,16 +62,42 @@ POINTS = [
     ("mangaturutu", "Mangaturutu Hut", -39.2192, 176.3299, "hut", "Shelter option, and the start of the easier way out: down to Te Puia Hut and out to Mangatutu (dotted line)."),
     ("tepuia", "Te Puia Hut (Te Puia Lodge)", -39.1724, 176.4098, "hut", "Bail-out option: on the way from Mangaturutu Hut down to Mangatutu."),
     ("mangatutu", "Mangatutu Hot Springs road end (bail-out exit)", -39.1827, 176.4587, "car", "End of the bail-out walk. The cars are at Makahu Saddle, about 32 km and an hour away by road: two people would have to hitch or get a lift round to fetch them."),
+    ("middlehill", "Middle Hill Hut", -39.2275, 176.4253, "hut", "Bail-out route on foot from Te Puia Hut back to the cars, by the low route."),
+    ("kawekaflats", "Kaweka Flats Bivvy", -39.2622, 176.4167, "hut", "Bail-out route on foot from Te Puia Hut back to the cars: the last 3.5 km or so climbs from here to Makahu Saddle."),
     ("ballard", "Ballard Hut", -39.2380, 176.3698, "hut", "Other hut nearby (shelter option)."),
 ]
 
+import math
+def hav_km(a, b):
+    la1, la2 = math.radians(a[1]), math.radians(b[1])
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin(math.radians(b[0] - a[0]) / 2) ** 2
+    return 12742 * math.asin(math.sqrt(h))
+huts_doc = json.load(open(ROOT / "data" / "doc_huts.json", encoding="utf-8"))
+points = []
+used = set()
+for p in POINTS:
+    d = dict(zip(["id", "name", "lat", "lon", "kind", "note"], p), url=URLS.get(p[0], ""),
+             link="River level on FlowRate" if p[4] == "ford" else "DOC page")
+    if p[4] in ("hut", "camp", "car"):
+        best = min(huts_doc, key=lambda h: hav_km([p[3], p[2]], [h["lon"], h["lat"]]))
+        if hav_km([p[3], p[2]], [best["lon"], best["lat"]]) < 0.3 and best["bunks"]:
+            d["bunks"] = best["bunks"]
+            used.add(best["name"])
+    points.append(d)
+# Other DOC huts in the area (not already a marker on the map), shown subtly
+others = [h for h in huts_doc if h["name"] not in used and not any(
+    hav_km([h["lon"], h["lat"]], [q[3], q[2]]) < 0.3 for q in POINTS if q[4] in ("hut", "camp", "car"))]
+
 data = {
-    "points": [dict(zip(["id", "name", "lat", "lon", "kind", "note"], p), url=URLS.get(p[0], ""),
-                    link="River level on FlowRate" if p[4] == "ford" else "DOC page") for p in POINTS],
+    "points": points,
+    "huts": others,
     "walk": geo["walk"],
     "drive": geo["drive"],
     "bail": geo["bail"],
     "alt": geo["alt"],
+    "bail2": geo["bail2"],
+    "peaks": geo["peaks"],
+    "junctions": geo["junctions"],
 }
 docs = ROOT / "docs"
 docs.mkdir(exist_ok=True)
@@ -99,6 +125,9 @@ for k, name in DAY_NAMES.items():
     out.append("</trkseg></trk>")
 out.append("<trk><name>Bail-out option (not part of the 5 days): Venison Tops Hut via Mangaturutu Hut and Te Puia Hut to Mangatutu Hot Springs</name><trkseg>")
 out += [f'<trkpt lat="{c[1]}" lon="{c[0]}"><ele>{c[2]}</ele></trkpt>' for c in geo["bail"]["coords"]]
+out.append("</trkseg></trk>")
+out.append("<trk><name>Bail-out option, second leg: Te Puia Hut by Middle Hill Hut and Kaweka Flats Bivvy back to the cars at Makahu Saddle</name><trkseg>")
+out += [f'<trkpt lat="{c[1]}" lon="{c[0]}"><ele>{c[2]}</ele></trkpt>' for c in geo["bail2"]["coords"]]
 out.append("</trkseg></trk>")
 out.append("</gpx>")
 (docs / "kaimanawa-kaweka-2026.gpx").write_text("\n".join(out), encoding="utf-8")

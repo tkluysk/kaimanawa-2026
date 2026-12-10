@@ -81,6 +81,19 @@
   .dlab.dtot { transform: translate(-50%, -150%); background: var(--c); color: #fff; font-size: .8rem; padding: 3px 8px; }
   .dlab.bail { color: #222; }
   .dlab.bail.dtot { color: #222; }
+  .mk { position: relative; width: 100%; height: 100%; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.55)); }
+  .mk svg { display: block; }
+  .mk .bk { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); margin-left: 1px; font: 700 .68rem/1 system-ui, sans-serif; padding: 2px 4px; border-radius: 6px; background: rgba(20,20,20,.74); color: #fff; white-space: nowrap; }
+  .mk.sub { opacity: .85; }
+  .mk.sub .bk { display: none; font-size: .62rem; background: rgba(20,20,20,.55); }
+  .zl .mk.sub .bk { display: block; }
+  .mk .pk { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); margin-left: 3px; font: 700 .7rem/1 system-ui, sans-serif; color: #fff; text-shadow: 0 0 2px #000, 0 0 3px #000, 0 0 3px #000; white-space: nowrap; display: none; }
+  .zm .mk .pk.maj, .zl .mk .pk { display: block; }
+  .jn { display: none; position: relative; width: 100%; height: 100%; }
+  .zl .jn { display: block; }
+  .jn i { position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; transform: rotate(45deg); border: 1.5px solid #fff; background: rgba(0,0,0,.35); box-shadow: 0 0 2px #000; }
+  .jn span { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); margin-left: 5px; font: 600 .66rem/1 system-ui, sans-serif; color: #fff; text-shadow: 0 0 2px #000, 0 0 3px #000, 0 0 3px #000; white-space: nowrap; display: none; }
+  .zj .jn span { display: block; }
   .leaflet-popup-content { font-size: .92rem; }
   .town-label { font-weight: 700; font-size: .9rem; background: rgba(255,255,255,.9); border: 0; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
   @media (max-width: 560px) {
@@ -116,7 +129,7 @@
   <div id="map" role="region" aria-label="Trip map"></div>
   <div class="legend" style="margin-top:8px">
     <span style="--c:var(--d1)" data-day="d1">Day 1</span><span style="--c:var(--d2)" data-day="d2">Day 2</span><span style="--c:var(--d3)" data-day="d3">Day 3</span><span style="--c:var(--d4)" data-day="d4">Day 4</span><span style="--c:var(--d5)" data-day="d5">Day 5</span>
-    <span class="ford-key">≈ River crossing (tap for its river level)</span><span class="dash" style="--c:var(--car)">Our cars</span><span class="dash" style="--c:var(--merv)">Merv's van</span><span class="dash" style="--c:var(--bail)">Bail-out walk (optional)</span><span class="dash" style="--c:var(--alt)">Other DOC tracks nearby (possible detours; not our route)</span>
+    <span class="ford-key">≈ River crossing (tap for its river level)</span><span class="dash" style="--c:var(--car)">Our cars</span><span class="dash" style="--c:var(--merv)">Merv's van</span><span class="dash" style="--c:var(--bail)">Bail-out walk (optional)</span><span class="dash" style="--c:var(--alt)">Other DOC tracks nearby (possible detours; not our route)</span><span class="ford-key" style="color:#8a5a1e">⌂ hut: the number is its bunks (small pale ones are other huts nearby)</span><span class="ford-key" style="color:#5b3b8c">▲ peak and its height</span><span class="ford-key" style="color:#1f6b37">▲ camp</span><span class="ford-key" style="color:#555">◇ trail junction and its height (zoom in)</span>
   </div>
   <p class="muted">Tracks are routed along OpenStreetMap paths, so treat them as a guide and navigate by the poles, markers and a paper map. No phone coverage on the track: download the GPX or an offline map before leaving.</p>
   <a class="btn" href="kaimanawa-kaweka-2026.gpx" download>Download GPX (all 5 days, plus the bail-out)</a>
@@ -283,7 +296,12 @@
       <li><b>River crossings</b> (also in the schedule and on each day's elevation profile): Oamaru/Kaipō on day 1 just before Oamaru Hut, on day 2 the Oamaru River (km 5.8), about 5 crossings of the Waitawhero Stream (km 7.1 to 8.3), the Ngaruroro just before Boyd Hut and again about 2 km past it at the end of the day (usually below knee deep, floods quickly after rain), about 30 Ngaawapurua crossings in the last 3 km of day 3, and five more in the first 600 m of day 4. If a river is up, wait; don't cross.</li>
       <li><b>River levels</b>: watch FlowRate in the days before: <a href="https://flowrate.co.nz/river/mohaka-river/poronui-station"><b>Mohaka at Poronui Station</b></a> (day 1) and <a href="https://flowrate.co.nz/river/ngaruroro-river/kuripapango"><b>Ngaruroro at Kuripapango</b></a> (days 2 to 4). The crossings are marked ≈ on the map. Rule of thumb: <b>over 20 cumecs is too high</b>. For comparison, on 28 Nov they were 2.9 and 7.5.</li>
       <li><b>Kaweka tops</b> (days 4 and 5) are exposed above the bushline. Don't cross in strong wind or poor visibility; huts at Venison Tops, Mangaturutu and Ballard are nearby for shelter.</li>
-      <li id="bailout"><b>Easier way out (bail-out): Mangaturutu Hut to Te Puia and out to Mangatutu</b> (Tom N). Drop down from <a href="https://www.doc.govt.nz/parks-and-recreation/places-to-go/hawkes-bay/places/kaweka-forest-park/things-to-do/huts/mangaturutu-hut/">Mangaturutu Hut</a> instead of finishing the tops. <b>The cars are at Makahu Saddle, not at Mangatutu</b>, so two people would have to hitch or walk round to the other road end to fetch them, and the rest wait. It's the dotted yellow line on the map (a chip zooms to it). From Venison Tops Hut it routes to about 22.5 km and 6 h of walking (BRouter, so rough), with about 900 m of climbing first, then 1,900 m down to Mangatutu. The road from Mangatutu Hot Springs round to Makahu Saddle is about 32 km, an hour by car with no traffic. Where it starts depends on where you leave the route; I started it at Venison Tops Hut. Check it with DOC before relying on it. <b>Getting to the cars:</b> Makahu Saddle is about 32 km and an hour from Mangatutu by road (77 km and 80 min to Napier), and there's no phone coverage to count on at the end. So fix it before leaving: ask Kate, or whoever is meeting us at Makahu on Wed 16, whether they can bring a car round to Mangatutu on the day (they'd need a set of keys), or book Merv or a Napier taxi to be at the Mangatutu road end at a set time, or accept that two people hitch out and come back for the cars while the rest wait. I haven't confirmed any of these. Worth deciding on the morning of day 4 or at Venison Tops on day 5, especially if Wed 16 comes in wet and windy.</li>
+      <li id="bailout"><b>Easier way out (bail-out): Mangaturutu Hut down to Te Puia Hut</b> (Tom N). It's the dotted yellow line on the map (a chip zooms to it), with the km between each hut. Leave the tops at <a href="https://www.doc.govt.nz/parks-and-recreation/places-to-go/hawkes-bay/places/kaweka-forest-park/things-to-do/huts/mangaturutu-hut/">Mangaturutu Hut</a> (6 bunks): from Venison Tops Hut it's about 3.8 km to Mangaturutu, then about 12 km down to Te Puia Hut (BRouter, so rough; I started it at Venison Tops Hut). <b>Te Puia Hut is a serviced hut with 24 bunks</b>, so it's the natural place to stop. From there:
+  <ul>
+    <li><b>On foot to the cars at Makahu Saddle</b>: about 18 km and 5.5 h (BRouter's estimate), by the low route past the Makino track junction, Middle Hill Hut (6 bunks) and Kaweka Flats Bivvy (2 bunks), then a last climb to the car park. About 1,500 m of climbing and descending in all, so not an easy day, but it stays off the tops. DOC lists a similar track: <a href="https://www.doc.govt.nz/parks-and-recreation/places-to-go/hawkes-bay/places/kaweka-forest-park/things-to-do/tracks/makahu-road-to-makahu-saddle-via-middle-hill-hut-and-kaweka-flats/">Makahu Road to Makahu Saddle via Middle Hill Hut and Kaweka Flats</a>. My line is routed from OpenStreetMap paths, so check the DOC page for its time and conditions.</li>
+    <li><b>Out to Mangatutu Hot Springs</b>, about 6.8 km down the Te Puia track. But <b>the cars are at Makahu Saddle</b>, about 32 km and an hour from Mangatutu by road (77 km and 80 min to Napier), with no phone coverage to count on at the end. So fix it before leaving: ask Kate, or whoever is meeting us at Makahu on Wed 16, whether they can bring a car round to Mangatutu on the day (they'd need a set of keys), or book Merv or a Napier taxi to be at the Mangatutu road end at a set time, or accept that two people hitch out and come back for the cars while the rest wait. I haven't confirmed any of these.</li>
+  </ul>
+  Check conditions with DOC before relying on either.</li>
       <li>Hunters use these huts; wear something bright.</li>
       <li><b>AllTrails</b>: Tom N's maps show each day's distance and climb, and there's a <a href="https://www.alltrails.com/lists/kaimanawa-kaweka-traverse-9abd7a0">Kaimanawa–Kaweka traverse list</a>.</li>
     </ul>
@@ -390,7 +408,7 @@ L.control.scale({ imperial: false }).addTo(map);
 const groups = {};
 const ll = c => [c[1], c[0]];
 // Other DOC tracks near the route (not part of it): possible detours, e.g. round a river that is too high. Drawn first, so under the route.
-const niceTrack = n => n.replace(/ Tk/g, " Track").replace(/ Jtn|Junctn|Jct/g, " junction").replace(/Biv/g, "Bivvy").replace(/Crpk/g, "car park").replace(/Stm/g, "Stream").replace(/Rd/g, "Road").replace(/Tks/g, "Tracks");
+const niceTrack = n => n.replace(/ Tk\b/g, " Track").replace(/ Jtn\b|\bJunctn\b|\bJct\b/g, " junction").replace(/\bBiv\b/g, "Bivvy").replace(/\bCrpk\b/g, "car park").replace(/\bStm\b/g, "Stream").replace(/\bRd\b/g, "Road").replace(/\bTks\b/g, "Tracks");
 groups.alt = L.featureGroup(T.alt.map(a => L.polyline(a.coords.map(ll), { color: css("--alt"), weight: 3, opacity: .85, dashArray: "6 6" })
   .bindPopup(`<b>${niceTrack(a.name)}</b><br>${a.type}. A DOC track near ours, not part of our route: a possible detour. Check its condition with DOC before relying on it.`))).addTo(map);
 layersCtl.addOverlay(groups.alt, "Other DOC tracks (not our route)");
@@ -408,25 +426,60 @@ groups.drive = L.featureGroup([
   drv("makahu_poronui", css("--merv"), "Merv's van: Makahu Saddle → Poronui"),
 ]).addTo(map);
 
-// Bail-out (Tom N): Venison Tops Hut -> Mangaturutu Hut -> Te Puia Hut -> Mangatutu Hot Springs, then the road back to the cars.
+// Bail-out (Tom N). Leg 1: Venison Tops Hut -> Mangaturutu Hut -> Te Puia Hut -> Mangatutu Hot Springs, then the road back to the cars.
+// Leg 2 (alternative): from Te Puia Hut on foot back to the cars at Makahu Saddle, by Middle Hill Hut and Kaweka Flats Bivvy.
+const bailLine = (b, html) => [
+  L.polyline(b.coords.map(ll), { color: "#000", weight: 9, opacity: .55, dashArray: "1 9", lineCap: "round", interactive: false }),
+  L.polyline(b.coords.map(ll), { color: css("--bail"), weight: 5, opacity: 1, dashArray: "1 9", lineCap: "round" }).bindPopup(html)];
 groups.bail = L.featureGroup([
-  L.polyline(T.bail.coords.map(ll), { color: "#000", weight: 9, opacity: .55, dashArray: "1 9", lineCap: "round", interactive: false }),
-  L.polyline(T.bail.coords.map(ll), { color: css("--bail"), weight: 5, opacity: 1, dashArray: "1 9", lineCap: "round" })
-    .bindPopup(`<b>Bail-out walk: the easier way out</b><br>Venison Tops Hut → Mangaturutu Hut → Te Puia Hut → Mangatutu Hot Springs<br>${T.bail.km} km · ↑${T.bail.up} m ↓${T.bail.down} m · about ${T.bail.h} h (BRouter estimate)`),
+  ...bailLine(T.bail, `<b>Bail-out walk: the easier way out</b><br>Venison Tops Hut → Mangaturutu Hut → Te Puia Hut → Mangatutu Hot Springs<br>${T.bail.km} km · ↑${T.bail.up} m ↓${T.bail.down} m · about ${T.bail.h} h (BRouter estimate)`),
+  ...bailLine(T.bail2, `<b>Bail-out, on foot to the cars</b><br>Te Puia Hut → Middle Hill Hut → Kaweka Flats Bivvy → Makahu Saddle car park<br>${T.bail2.km} km · ↑${T.bail2.up} m ↓${T.bail2.down} m · about ${T.bail2.h} h (BRouter estimate)`),
   drv("mangatutu_makahu", css("--car"), "Bail-out: fetching the cars, Mangatutu → Makahu Saddle"),
 ]).addTo(map);
 
-const icon = (kind) => {
-  const m = { start: ["▶", "#c8323f"], car: ["P", "#3d3d3d"], camp: ["⛺", "#24412f"], hut: ["⌂", "#8a6d3b"], peak: ["▲", "#7048a8"], town: ["●", "#3d3d3d"], ford: ["≈", "#1f6fb2"] }[kind];
-  return L.divIcon({ className: "", iconSize: [26, 26], iconAnchor: [13, 13], popupAnchor: [0, -12],
-    html: `<div style="width:26px;height:26px;border-radius:50%;background:${m[1]};color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4)">${m[0]}</div>` });
+// ---- markers: small flat pictograms with a thin edge, so they hide little of the map ----
+const pict = {
+  hut: (c, s) => `<svg width="${s}" height="${s}" viewBox="0 0 18 18"><path d="M2 9.5 9 3l7 6.5h-2V15H4V9.5z" fill="${c}" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg>`,
+  camp: (c, s) => `<svg width="${s}" height="${s}" viewBox="0 0 18 18"><path d="M9 2.5 16 15H2z" fill="${c}" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/><path d="M9 8.5 11.2 15H6.8z" fill="#fff" fill-opacity=".85"/></svg>`,
+  peak: (c, s) => `<svg width="${s}" height="${s}" viewBox="0 0 18 18"><path d="M9 3 16.5 15h-15z" fill="${c}" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg>`,
+  ford: (c, s) => `<svg width="${s}" height="${s}" viewBox="0 0 18 18"><path d="M9 3 15 9 9 15 3 9z" fill="${c}" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>`,
+  car: (c, s) => `<svg width="${s}" height="${s}" viewBox="0 0 18 18"><rect x="2.5" y="2.5" width="13" height="13" rx="3" fill="${c}" stroke="#fff" stroke-width="1.3"/><text x="9" y="13" font-size="10" font-weight="700" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif">P</text></svg>`,
+  start: (c, s) => `<svg width="${s}" height="${s}" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="${c}" stroke="#fff" stroke-width="1.3"/><path d="M7.4 5.8 11.6 9l-4.2 3.2z" fill="#fff"/></svg>`,
+  town: (c, s) => `<svg width="${s}" height="${s}" viewBox="0 0 18 18"><circle cx="9" cy="9" r="4.5" fill="${c}" stroke="#fff" stroke-width="1.3"/></svg>`,
 };
+const KCOL = { hut: "#8a5a1e", camp: "#1f6b37", peak: "#5b3b8c", ford: "#1f6fb2", car: "#3d3d3d", start: "#c8323f", town: "#3d3d3d" };
+const KSIZE = { hut: 18, camp: 18, peak: 16, ford: 14, car: 16, start: 17, town: 12 };
+function mkIcon(kind, extra, cls, color, size) {
+  const sz = size || KSIZE[kind];
+  return L.divIcon({ className: "", iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2], popupAnchor: [0, -sz / 2],
+    html: `<div class="mk ${cls || ""}">${pict[kind](color || KCOL[kind], sz)}${extra || ""}</div>` });
+}
+const bunkTag = n => n ? `<span class="bk">${n}</span>` : "";
 const markers = L.featureGroup().addTo(map);
 T.points.forEach(p => {
-  const m = L.marker([p.lat, p.lon], { icon: icon(p.kind), title: p.name })
-    .bindPopup(`<b>${p.name}</b><br>${p.note}` + (p.url ? `<br><a href="${p.url}" target="_blank" rel="noopener">${p.link || "DOC page"}</a>` : "")).addTo(markers);
-  if (p.id === "napier" || p.id === "taupo") m.bindTooltip(p.name, { permanent: true, direction: "right", offset: [12, 0], className: "town-label" });
+  if (p.kind === "peak") return; // drawn with the other peaks below
+  const extra = p.kind === "hut" || p.kind === "camp" ? bunkTag(p.bunks) : "";
+  const m = L.marker([p.lat, p.lon], { icon: mkIcon(p.kind, extra), title: p.name })
+    .bindPopup(`<b>${p.name}</b>${p.bunks ? ` · ${p.bunks} bunks` : ""}<br>${p.note}` + (p.url ? `<br><a href="${p.url}" target="_blank" rel="noopener">${p.link || "DOC page"}</a>` : "")).addTo(markers);
+  if (p.id === "napier" || p.id === "taupo") m.bindTooltip(p.name, { permanent: true, direction: "right", offset: [8, 0], className: "town-label" });
 });
+// Peaks near the route with their heights (OpenStreetMap), and the heights at trail junctions.
+const peakLayer = L.layerGroup().addTo(map);
+T.peaks.forEach(q => {
+  const kj = q.name === "Kaweka J" ? T.points.find(p => p.id === "kawekaj") : null;
+  L.marker([q.lat, q.lon], { icon: mkIcon("peak", `<span class="pk${q.ele >= 1600 ? " maj" : ""}">${q.name} ${q.ele} m</span>`), title: q.name })
+    .bindPopup(`<b>${q.name}</b> · ${q.ele} m` + (kj ? `<br>${kj.note}<br><a href="${kj.url}" target="_blank" rel="noopener">${kj.link}</a>` : `<br>Peak near our route (height from OpenStreetMap).`)).addTo(peakLayer);
+});
+const juncLayer = L.layerGroup().addTo(map);
+T.junctions.forEach(j => L.marker([j.lat, j.lon], { zIndexOffset: -500, icon: L.divIcon({ className: "", iconSize: [8, 8], iconAnchor: [4, 4], html: `<div class="jn"><i></i><span>${j.ele} m</span></div>` }) })
+  .bindPopup(`<b>Trail junction · ${j.ele} m</b><br>${j.names.map(niceTrack).join("<br>")}`).addTo(juncLayer));
+// Other DOC huts nearby (not already marked), subtle, with their bunk counts
+const hutLayer = L.layerGroup().addTo(map);
+T.huts.forEach(h => L.marker([h.lat, h.lon], { icon: mkIcon("hut", bunkTag(h.bunks), "sub", "#d6c38f", 13), title: h.name })
+  .bindPopup(`<b>${h.name}</b>${h.bunks ? ` · ${h.bunks} bunks` : ""}<br>${h.type}${h.facilities ? "<br>" + h.facilities : ""}<br>A DOC hut near our route, not one we're using.`).addTo(hutLayer));
+layersCtl.addOverlay(hutLayer, "Other DOC huts (bunks)");
+layersCtl.addOverlay(peakLayer, "Peaks and heights");
+layersCtl.addOverlay(juncLayer, "Trail junction heights");
 // ---- distance labels in each day's colour: the day's total, and km between milestones (camp / hut / river) ----
 const MILE = {
   d1: ["poronui", "ford_oamaru", "oamaru", "camp1"],
@@ -435,6 +488,7 @@ const MILE = {
   d4: ["harkness", "ford_harkness", "tepuke", "venison"],
   d5: ["venison", "kawekaj", "makahu"],
   bail: ["venison", "mangaturutu", "tepuia", "mangatutu"],
+  bail2: ["tepuia", "middlehill", "kawekaflats", "makahu"],
 };
 const totLabels = L.layerGroup().addTo(map), segs = [];
 function labelRoute(id, coords, color, cls, totalText, side) {
@@ -456,11 +510,14 @@ function labelRoute(id, coords, color, cls, totalText, side) {
 }
 DAYS.forEach(d => labelRoute(d.id, T.walk[d.id].coords, css(d.color), "", `Day ${d.n} · ${T.walk[d.id].km} km`, d.n % 2 ? "l" : "r"));
 labelRoute("bail", T.bail.coords, css("--bail"), "bail", `Bail-out · ${T.bail.km} km`);
+labelRoute("bail2", T.bail2.coords, css("--bail"), "bail", `Te Puia → cars · ${T.bail2.km} km`);
 // area view and day views: one total per day, until zoomed in close (the chips and legend carry them when zoomed right out); zoomed in: km between milestones (every stretch over 1 km, and the short ones when close in)
 const syncLabels = () => {
   const z = map.getZoom(), minD = z >= 14 ? 0.25 : z >= 13 ? 1 : Infinity;
   z >= 9 && z < 13 ? totLabels.addTo(map) : map.removeLayer(totLabels);
   segs.forEach(({ d, m }) => d >= minD ? m.addTo(map) : map.removeLayer(m));
+  const c = map.getContainer().classList;
+  c.toggle("zm", z >= 10); c.toggle("zl", z >= 12); c.toggle("zj", z >= 13);
 };
 map.on("zoomend", syncLabels);
 document.querySelectorAll(".legend [data-day]").forEach(e => { const d = DAYS.find(x => x.id === e.dataset.day); e.textContent = `Day ${d.n} · ${T.walk[d.id].km} km`; });

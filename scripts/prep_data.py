@@ -100,6 +100,11 @@ out = {"walk": {k: {"coords": v, **stats(v)} for k, v in days.items()}, "drive":
 bail = thin(brouter("bail"))
 bail_props = json.load(open(D / "walk_bail.json"))["features"][0]["properties"]
 out["bail"] = {"coords": bail, **stats(bail), "h": round(int(bail_props["total-time"]) / 3600, 1)}
+# Bail-out, second leg (Tom, Dec 2026): from Te Puia Hut back to the cars at Makahu Saddle on foot, by the low route
+# (Makino track junction, Middle Hill Hut, Kaweka Flats Bivvy), routed with BRouter (hiking-mountain).
+bail2 = thin(brouter("bail2"))
+bail2_props = json.load(open(D / "walk_bail2.json"))["features"][0]["properties"]
+out["bail2"] = {"coords": bail2, **stats(bail2), "h": round(int(bail2_props["total-time"]) / 3600, 1)}
 for k in ["seatoun_makahu", "seatoun_palmy_makahu", "seatoun_napier_makahu", "makahu_poronui", "mangatutu_makahu"]:
     r = json.load(open(D / f"drive_{k}.json"))["routes"][0]
     out["drive"][k] = {"km": round(r["distance"]/1000), "min": round(r["duration"]/60),
@@ -128,7 +133,7 @@ def dseg(p, a, b):
     dx, dy = b[0] - a[0], b[1] - a[1]
     t = max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / ((dx * dx + dy * dy) or 1.0)))
     return math.hypot(p[0] - (a[0] + t * dx), p[1] - (a[1] + t * dy))
-route = [[xy(c) for c in v["coords"]] for v in out["walk"].values()] + [[xy(c) for c in out["bail"]["coords"]]]
+route = [[xy(c) for c in v["coords"]] for v in out["walk"].values()] + [[xy(c) for c in out[k]["coords"]] for k in ("bail", "bail2")]
 segs = [(a, b) for r in route for a, b in zip(r, r[1:])]
 NEAR_KM = 0.08
 def near_route(p):
@@ -136,9 +141,13 @@ def near_route(p):
     return any(dseg(q, a, b) < NEAR_KM for a, b in segs if abs(a[0] - q[0]) < 1 and abs(a[1] - q[1]) < 1 or abs(b[0] - q[0]) < 1 and abs(b[1] - q[1]) < 1
                or min(a[0], b[0]) - 1 < q[0] < max(a[0], b[0]) + 1 and min(a[1], b[1]) - 1 < q[1] < max(a[1], b[1]) + 1)
 alt = []
+junc = []
 for t in json.load(open(D / "doc_tracks.json")):
     c = t["coords"]
     flags = [near_route(p) for p in c]
+    for i, f in enumerate(flags):
+        if f and ((i > 0 and not flags[i - 1]) or (i + 1 < len(c) and not flags[i + 1])):
+            junc.append((c[i], t["name"]))
     run = []
     for p, f in zip(c, flags):
         if not f:
@@ -149,6 +158,27 @@ for t in json.load(open(D / "doc_tracks.json")):
     if len(run) >= 2: alt.append({"name": t["name"], "type": t["type"], "coords": run})
 alt = [{**a, "coords": thin(a["coords"], 0.05)} for a in alt if sum(hav(x, y) for x, y in zip(a["coords"], a["coords"][1:])) >= 0.2]
 out["alt"] = alt
+# Trail junctions: where a nearby DOC track leaves our route; the height comes from the nearest point of our route.
+allr = [c for k in list(out["walk"]) for c in out["walk"][k]["coords"]] + out["bail"]["coords"] + out["bail2"]["coords"]
+juncs = []
+for pt, name in junc:
+    for j in juncs:
+        if hav(j["pt"], pt) < 0.25:
+            j["names"].add(name); break
+    else:
+        near = min(allr, key=lambda r: (r[0] - pt[0]) ** 2 + ((r[1] - pt[1]) * 1.3) ** 2)
+        juncs.append({"pt": pt, "ele": near[2], "names": {name}})
+out["junctions"] = [{"lon": j["pt"][0], "lat": j["pt"][1], "ele": j["ele"], "names": sorted(j["names"])} for j in juncs]
+print("junctions", len(juncs))
+# Major peaks near the route (OSM names and heights): within 1.5 km of any route point.
+routept = [c for c in allr]
+pk = []
+for q in json.load(open(D / "peaks.json", encoding="utf-8")):
+    d = min(hav([q["lon"], q["lat"]], r) for r in routept[::2])
+    if d <= 1.5:
+        pk.append({**q, "name": "Kaweka J" if q["name"] == "Kaweka" else q["name"], "d": round(d, 1)})
+out["peaks"] = sorted(pk, key=lambda x: -x["ele"])
+print("peaks", len(out["peaks"]), ascii([(p["name"], p["ele"], p["d"]) for p in out["peaks"]]))
 print("alt trails", len(alt), "pieces,", round(sum(hav(x, y) for a in alt for x, y in zip(a["coords"], a["coords"][1:]))), "km")
 json.dump(out, open(D / "trip_geo.json", "w"), separators=(",", ":"))
 for k, v in out["walk"].items():
