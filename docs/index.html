@@ -12,7 +12,7 @@
     --ink: #1d2a22; --muted: #5b6b61; --bg: #f6f4ee; --card: #fff; --line: #ddd8cc;
     --accent: #24412f; --warn: #a4471b; --warn-bg: #fbeee5;
     --d1: #c8323f; --d2: #e08a1e; --d3: #188a7c; --d4: #2a6fb0; --d5: #7048a8;
-    --car: #3d3d3d; --merv: #c0128f;
+    --car: #3d3d3d; --merv: #c0128f; --bail: #ffd400;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 52px; }
@@ -75,6 +75,12 @@
   .btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: .92rem; margin: 4px 6px 0 0; }
   footer { max-width: 980px; margin: 0 auto; padding: 0 16px 40px; color: var(--muted); font-size: .82rem; }
   img.dream { width: 100%; border-radius: 12px; border: 1px solid var(--line); }
+  .dlab { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-weight: 700; font-size: .72rem; line-height: 1; padding: 2px 5px; border-radius: 999px; background: rgba(255,255,255,.93); border: 2px solid var(--c); color: var(--c); box-shadow: 0 1px 3px rgba(0,0,0,.45); pointer-events: none; }
+  .dlab.dtot.l { transform: translate(-106%, -50%); }
+  .dlab.dtot.r { transform: translate(6%, -50%); }
+  .dlab.dtot { transform: translate(-50%, -150%); background: var(--c); color: #fff; font-size: .8rem; padding: 3px 8px; }
+  .dlab.bail { color: #222; }
+  .dlab.bail.dtot { color: #222; }
   .leaflet-popup-content { font-size: .92rem; }
   .town-label { font-weight: 700; font-size: .9rem; background: rgba(255,255,255,.9); border: 0; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
   @media (max-width: 560px) {
@@ -109,8 +115,8 @@
   <div class="chips" id="chips"></div>
   <div id="map" role="region" aria-label="Trip map"></div>
   <div class="legend" style="margin-top:8px">
-    <span style="--c:var(--d1)">Day 1</span><span style="--c:var(--d2)">Day 2</span><span style="--c:var(--d3)">Day 3</span><span style="--c:var(--d4)">Day 4</span><span style="--c:var(--d5)">Day 5</span>
-    <span class="ford-key">≈ River crossing (tap for its river level)</span><span class="dash" style="--c:var(--car)">Our cars</span><span class="dash" style="--c:var(--merv)">Merv's van</span><span class="dash" style="--c:#111">Bail-out walk (optional)</span>
+    <span style="--c:var(--d1)" data-day="d1">Day 1</span><span style="--c:var(--d2)" data-day="d2">Day 2</span><span style="--c:var(--d3)" data-day="d3">Day 3</span><span style="--c:var(--d4)" data-day="d4">Day 4</span><span style="--c:var(--d5)" data-day="d5">Day 5</span>
+    <span class="ford-key">≈ River crossing (tap for its river level)</span><span class="dash" style="--c:var(--car)">Our cars</span><span class="dash" style="--c:var(--merv)">Merv's van</span><span class="dash" style="--c:var(--bail)">Bail-out walk (optional)</span>
   </div>
   <p class="muted">Tracks are routed along OpenStreetMap paths, so treat them as a guide and navigate by the poles, markers and a paper map. No phone coverage on the track: download the GPX or an offline map before leaving.</p>
   <a class="btn" href="kaimanawa-kaweka-2026.gpx" download>Download GPX (all 5 days, plus the bail-out)</a>
@@ -119,9 +125,11 @@
 <section id="schedule">
   <h2>Schedule</h2>
   <div class="card">
-    <h3>Fri 11 Dec · optional early start</h3>
+    <h3>Fri 11 Dec · Wellington crew drive to Napier</h3>
     <ul class="timeline">
-      <li><time>evening</time><div>The Seatoun and Levin crews can drive up the night before and sleep in Napier or Hastings. That turns Saturday into a relaxed 1 h 15 drive (69 km) from Napier to Makahu Saddle instead of a 3:30 am start (and no meeting in Palmerston North). <span class="pill">to decide</span></div></li>
+      <li><time>15:00</time><div><b>Car 1 leaves Seatoun</b> (Tom K, Henry, Halifax, Jonathan, Gils): 327 km to Napier, about 4 h 25 without stops. With Friday traffic and a stop, expect Napier at about 19:30 to 20:30.</div></li>
+      <li><time>evening</time><div>Overnight at the Napier Airbnb. That makes Saturday a 69 km, 1 h 15 drive to Makahu Saddle instead of a 3:30 am start.</div></li>
+      <li><time>Car 2</time><div>Levin crew (Tom N, Kahu, Tane): still leaving Levin at 04:45 on Saturday? Or also drive up Friday and stay in Napier. <span class="pill">to decide</span></div></li>
     </ul>
   </div>
   <div class="card" id="sched"></div>
@@ -139,8 +147,8 @@
     <table>
       <thead><tr><th>Leg</th><th>Who</th><th>Distance</th><th>Driving time</th></tr></thead>
       <tbody>
-        <tr><td><b>Car 1</b>: Seatoun → Palmerston North → Makahu Saddle<br><span class="muted">Sat 12 Dec, leaves about 03:30</span></td><td>Tom K, Henry, Jonathan, Gils; Halifax (Henry's friend) joins in Wellington</td><td id="t-c1">379 km</td><td>about 5 h 30 without stops (2 h 05 to Palmy); allow 6 h</td></tr>
-        <tr><td><b>Car 2</b>: Levin → Palmerston North → Makahu Saddle<br><span class="muted">Sat 12 Dec, leaves Levin about 04:45; the cars join up in Palmy</span></td><td>Tom N, Kahu, Tane; Leo joins in Palmy</td><td id="t-c2">276 km</td><td>about 4 h 10 without stops (43 min to Palmy, then 3 h 25 with Car 1); allow 4 h 30</td></tr>
+        <tr><td><b>Car 1</b>: Seatoun → Napier (Airbnb) → Makahu Saddle<br><span class="muted">Fri 11 Dec, leaves Seatoun 15:00; Sat 12 Dec, leaves Napier about 08:00</span></td><td>Tom K, Henry, Jonathan, Gils; Halifax (Henry's friend) joins in Wellington</td><td id="t-c1">396 km</td><td>Fri: 327 km, about 4 h 25 to Napier without stops. Sat: 69 km, about 1 h 15 to Makahu Saddle</td></tr>
+        <tr><td><b>Car 2</b>: Levin → Palmerston North → Makahu Saddle<br><span class="muted">Sat 12 Dec, leaves Levin about 04:45; collects Leo in Palmy</span></td><td>Tom N, Kahu, Tane; Leo joins in Palmy</td><td id="t-c2">276 km</td><td>about 4 h 10 without stops (43 min to Palmy, then 3 h 25); allow 4 h 30</td></tr>
         <tr><td><b>Merv's van</b>: Makahu Saddle → Taharua road end (Poronui)<br><span class="muted">Sat 12 Dec, leaves 10:00</span></td><td>All 9, with packs</td><td id="t-m">169 km</td><td>about 3 h 15, via Napier and the Napier–Taupō road; at the road end by about 13:15</td></tr>
         <tr><td><b>Home</b>: Makahu Saddle → Palmerston North, then Seatoun (Car 1) and Levin (Car 2)<br><span class="muted">Wed 16 Dec, afternoon</span></td><td>Both cars, plus Kate</td><td>379 km to Seatoun, 276 km to Levin</td><td>Car 1 about 5 h 30 without stops, home around 20:30 to 21:30; Car 2 about 4 h 10, home around 19:00 to 20:00. Leo is dropped in Palmy</td></tr>
       </tbody>
@@ -174,7 +182,7 @@
       <b>What the forecast says (10 Dec)</b>
       <ul style="margin:4px 0 0;padding-left:18px">
         <li><b>The front has slowed down since 6 Dec.</b> Rain runs from <b>Thu 10 to Sat 12 Dec</b>: about 7 mm a day in the bush on Thu and Fri and 5 mm on Sat (84 % chance), gusts of 100+ km/h on the tops on Thu and Sat. Sat 12 is day 1 and we start walking at 13:15 in showers, so <b>the Kaipō/Oamaru crossing just before Oamaru Hut (about 16:50) and the Mohaka may be up</b>. Check FlowRate on Fri 11 and Sat 12 morning, and look before crossing.</li>
-        <li><b>Sun 13 to Tue 15 Dec (days 2 to 4): dry and clear</b>, with light winds on Sun and Mon (gusts 38 to 64 km/h) and highs of 15 to 18 °C. <b>Cold nights:</b> lows of about 2.5 to 3 °C in the bush and <b>down to −3 °C on the tops</b> on Sun and Mon, so frost is likely at the Ngaruroro camp. Pack warm layers and a good sleeping bag. The Ngaruroro and Ngaawapurua crossings on days 2 and 3 should be dropping by then, but check.</li>
+        <li><b>Sun 13 to Tue 15 Dec (days 2 to 4): dry and clear</b>, with light winds on Sun and Mon (gusts 38 to 64 km/h) and highs of 15 to 18 °C. <b>Cold nights:</b> lows of about 2.5 to 3 °C in the bush and <b>down to −3 °C on the tops</b> on Sun and Mon, so frost is possible on the river flats at the Ngaruroro camp. Pack warm layers and a good sleeping bag. The Ngaruroro and Ngaawapurua crossings on days 2 and 3 should be dropping by then, but check.</li>
         <li><b>Wed 16 Dec (day 5, over Kaweka J)</b>: rain comes back, about 14 mm in the bush (59 %) and 4 mm on the tops (43 %), with gusts of about <b>97 km/h</b> on the tops. A decision point at Venison Tops that morning; huts at Venison Tops, Mangaturutu and Ballard are the shelter options. Tue 15 (day 4) now looks dry, with gusts rising to about 82 km/h on the tops.</li>
         <li>The forecast for Sat 12 is 2 days out and fairly reliable; Wed 16 is 6 days out and may still move. It changed a lot between 6 and 10 Dec (Tue 15 went from 24 mm to dry), so look again on Mon 14 evening.</li>
       </ul>
@@ -194,6 +202,25 @@
       </tbody>
     </table>
     <p><b>In short:</b> expect mild days, cold nights near freezing on the tops, and rain on about half the days. A whole dry week is the exception, so plan on at least one wet day, and don't plan on a dry river on the days after rain. Sudden southerly changes can bring snow showers to the tops even in December: <a href="https://www.doc.govt.nz/parks-and-recreation/places-to-go/hawkes-bay/places/kaweka-forest-park/things-to-do/huts/venison-tops-hut-tira-lodge/">DOC</a> notes brief snowfalls at Venison Tops (1430 m) in cold southerlies and strong north-westerlies, and says on the <a href="https://www.doc.govt.nz/parks-and-recreation/places-to-go/hawkes-bay/places/kaweka-forest-park/things-to-do/huts/makahu-saddle-hut/">Makahu Saddle Hut</a> page that winds above 180 km/h on the tops are not uncommon.</p>
+
+    <h3 style="margin-top:14px">Night temperatures at the overnight spots</h3>
+    <p class="muted">The overnight low (20:00 to 08:00) on the nights of 11 to 15 Dec in each of 2015 to 2025 (55 nights), from the same ERA5 data as above at each spot's own height (from the route data and a terrain model), plus the 10 Dec forecast for the night we'd be there. It is a model, so the river-flat camps (1 and 2) will be a few degrees colder than shown on a clear still night, because cold air pools there.</p>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Night</th><th>Spot</th><th>Height</th><th>Usual low</th><th>Colder end (1 night in 10)</th><th>Coldest in 11 years</th><th>Nights under 5 °C</th><th>Forecast (10 Dec)</th></tr></thead>
+      <tbody>
+        <tr><td>Fri 11 Dec</td><td>Napier Airbnb</td><td>6 m</td><td>14.8 °C</td><td>11.4 °C</td><td>9.0 °C</td><td>0 %</td><td>19.9 °C</td></tr>
+        <tr><td>Sat 12 Dec</td><td>Camp 1, Oamaru River</td><td>680 m</td><td>9.9 °C</td><td>6.0 °C</td><td>3.9 °C</td><td>4 %</td><td><b>3.6 °C</b></td></tr>
+        <tr><td>Sun 13 Dec</td><td>Camp 2, Ngaruroro River</td><td>940 m</td><td>8.6 °C</td><td>5.1 °C</td><td>2.0 °C</td><td>9 %</td><td><b>2.8 °C</b></td></tr>
+        <tr><td>Sun 13 Dec</td><td>Boyd Hut (if the Ngaruroro is up)</td><td>970 m</td><td>8.4 °C</td><td>4.8 °C</td><td>1.8 °C</td><td>15 %</td><td><b>2.7 °C</b></td></tr>
+        <tr><td>Mon 14 Dec</td><td>Harkness Hut</td><td>990 m</td><td>7.4 °C</td><td>3.8 °C</td><td>1.1 °C</td><td>18 %</td><td>5.9 °C</td></tr>
+        <tr><td>Tue 15 Dec</td><td>Venison Tops Hut</td><td>1450 m</td><td>4.7 °C</td><td>0.9 °C</td><td>−1.4 °C</td><td>55 %</td><td>10.6 °C</td></tr>
+        <tr><td>Tue 15 Dec</td><td>Mangaturutu Hut (shelter or bail-out)</td><td>1370 m</td><td>5.4 °C</td><td>1.6 °C</td><td>−0.8 °C</td><td>45 %</td><td>10.9 °C</td></tr>
+        <tr><td>Tue 15 Dec</td><td>Ballard Hut (shelter)</td><td>1410 m</td><td>5.0 °C</td><td>1.5 °C</td><td>−2.0 °C</td><td>45 %</td><td>10.9 °C</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p><b>In short:</b> the Kaimanawa side is mild at night (usually 8 to 10 °C), but the forecast has clear, cold nights on Sat 12 and Sun 13 at about 3 °C, with frost possible on the river flats. Venison Tops is the coldest spot, usually about 5 °C and occasionally just below freezing; the forecast for Tue 15 is mild (cloud ahead of the rain), but the usual low is about 5 °C, so don't count on it. Pack for about 0 °C: a bag rated to around 0 °C and a warm layer for the huts.</p>
 
     <h3 style="margin-top:14px">DOC alerts and warnings</h3>
     <p class="muted">Checked on 6 Dec against the DOC pages for both parks, the tracks and the huts on the route. <b>No closure, alert or fire-season notice was shown</b> for anything on the route, but none of the pages are dated, and the park-level pages were cut off, so the live alert boxes weren't seen. Before leaving, check the alerts on the <a href="https://www.doc.govt.nz/parks-and-recreation/places-to-go/central-north-island/places/kaimanawa-forest-park/">Kaimanawa</a> and <a href="https://www.doc.govt.nz/parks-and-recreation/places-to-go/hawkes-bay/places/kaweka-forest-park/">Kaweka</a> park pages, or call the DOC Tūrangi (Kaimanawa) and Hawke's Bay (Kaweka) offices.</p>
@@ -219,7 +246,7 @@
       <li><span class="pill">urgent</span> Choose the shuttle (Merv or the rental) and let Merv know.</li>
       <li><span class="pill">open</span> Confirm the 10:00 pickup at Makahu Saddle with the driver.</li>
       <li><span class="pill">open</span> <a href="https://www.doc.govt.nz/parks-and-recreation/places-to-stay/stay-in-a-hut/booking-and-paying/backcountry-hut-tickets/">Hut passes</a>: Tom N to buy for everyone, 2 nights. $15 per adult and $7.50 per youth (5 to 17) per night. Halifax needs the youth rate.</li>
-      <li><span class="pill">open</span> Car 1 and Car 2: drive up Friday night, or leave Seatoun at 3:30 and Levin at 4:45 on Saturday and meet in Palmerston North at about 05:35?</li>
+      <li><span class="pill">open</span> Car 2 (Levin: Tom N, Kahu, Tane): drive up Friday and stay in Napier too, or leave Levin at 4:45 on Saturday and collect Leo in Palmerston North at about 05:35? The Wellington crew (Car 1) leaves Seatoun at 15:00 on Fri 11 Dec and stays in a Napier Airbnb.</li>
       <li><span class="pill">urgent</span> <b>Halifax</b> (Henry's friend) is coming too, in Car 1 from Wellington: 9 walkers now. Sorted: he shares a double tent with Henry (Tom K has a single for himself) and a water filter with Tom K and Henry (2 filters between the three), and he needs a youth hut ticket. Still to sort: room in Merv's van and the price, and room in Car 1 for 5 plus packs.</li>
       <li><span class="pill">open</span> <b>Tane's birthday is Mon 14 Dec</b>, the night at Harkness Hut. A chocolate pudding is coming (no fuss, he doesn't want it). Everyone brings something yum to have together that night.</li>
       <li><span class="pill">open</span> Tell Kate the expected finish: Makahu Saddle around 13:30 to 15:00 on Wed 16 Dec.</li>
@@ -256,7 +283,7 @@
       <li><b>River crossings</b> (also in the schedule and on each day's elevation profile): Oamaru/Kaipō on day 1 just before Oamaru Hut, on day 2 the Oamaru River (km 5.8), about 5 crossings of the Waitawhero Stream (km 7.1 to 8.3), the Ngaruroro just before Boyd Hut and again about 2 km past it at the end of the day (usually below knee deep, floods quickly after rain), about 30 Ngaawapurua crossings in the last 3 km of day 3, and five more in the first 600 m of day 4. If a river is up, wait; don't cross.</li>
       <li><b>River levels</b>: watch FlowRate in the days before: <a href="https://flowrate.co.nz/river/mohaka-river/poronui-station"><b>Mohaka at Poronui Station</b></a> (day 1) and <a href="https://flowrate.co.nz/river/ngaruroro-river/kuripapango"><b>Ngaruroro at Kuripapango</b></a> (days 2 to 4). The crossings are marked ≈ on the map. Rule of thumb: <b>over 20 cumecs is too high</b>. For comparison, on 28 Nov they were 2.9 and 7.5.</li>
       <li><b>Kaweka tops</b> (days 4 and 5) are exposed above the bushline. Don't cross in strong wind or poor visibility; huts at Venison Tops, Mangaturutu and Ballard are nearby for shelter.</li>
-      <li id="bailout"><b>Easier way out (bail-out): Mangaturutu Hut to Te Puia and out to Mangatutu</b> (Tom N). Drop down from <a href="https://www.doc.govt.nz/parks-and-recreation/places-to-go/hawkes-bay/places/kaweka-forest-park/things-to-do/huts/mangaturutu-hut/">Mangaturutu Hut</a> instead of finishing the tops. <b>The cars are at Makahu Saddle, not at Mangatutu</b>, so two people would have to hitch or walk round to the other road end to fetch them, and the rest wait. It's the dotted black line on the map (a chip zooms to it). From Venison Tops Hut it routes to about 22.5 km and 6 h of walking (BRouter, so rough), with about 900 m of climbing first, then 1,900 m down to Mangatutu. The road from Mangatutu Hot Springs round to Makahu Saddle is about 32 km, an hour by car with no traffic. Where it starts depends on where you leave the route; I started it at Venison Tops Hut. Check it with DOC before relying on it. Worth deciding on the morning of day 4 or at Venison Tops on day 5, especially if Wed 16 comes in wet and windy.</li>
+      <li id="bailout"><b>Easier way out (bail-out): Mangaturutu Hut to Te Puia and out to Mangatutu</b> (Tom N). Drop down from <a href="https://www.doc.govt.nz/parks-and-recreation/places-to-go/hawkes-bay/places/kaweka-forest-park/things-to-do/huts/mangaturutu-hut/">Mangaturutu Hut</a> instead of finishing the tops. <b>The cars are at Makahu Saddle, not at Mangatutu</b>, so two people would have to hitch or walk round to the other road end to fetch them, and the rest wait. It's the dotted yellow line on the map (a chip zooms to it). From Venison Tops Hut it routes to about 22.5 km and 6 h of walking (BRouter, so rough), with about 900 m of climbing first, then 1,900 m down to Mangatutu. The road from Mangatutu Hot Springs round to Makahu Saddle is about 32 km, an hour by car with no traffic. Where it starts depends on where you leave the route; I started it at Venison Tops Hut. Check it with DOC before relying on it. <b>Getting to the cars:</b> Makahu Saddle is about 32 km and an hour from Mangatutu by road (77 km and 80 min to Napier), and there's no phone coverage to count on at the end. So fix it before leaving: ask Kate, or whoever is meeting us at Makahu on Wed 16, whether they can bring a car round to Mangatutu on the day (they'd need a set of keys), or book Merv or a Napier taxi to be at the Mangatutu road end at a set time, or accept that two people hitch out and come back for the cars while the rest wait. I haven't confirmed any of these. Worth deciding on the morning of day 4 or at Venison Tops on day 5, especially if Wed 16 comes in wet and windy.</li>
       <li>Hunters use these huts; wear something bright.</li>
       <li><b>AllTrails</b>: Tom N's maps show each day's distance and climb, and there's a <a href="https://www.alltrails.com/lists/kaimanawa-kaweka-traverse-9abd7a0">Kaimanawa–Kaweka traverse list</a>.</li>
     </ul>
@@ -371,14 +398,15 @@ DAYS.forEach(d => {
 const drv = (k, color, label) => L.polyline(T.drive[k].coords.map(ll), { color, weight: 4, opacity: .75, dashArray: "8 8" })
   .bindPopup(`<b>${label}</b><br>${T.drive[k].km} km · about ${Math.floor(T.drive[k].min / 60)} h ${T.drive[k].min % 60} min driving`);
 groups.drive = L.featureGroup([
-  drv("seatoun_palmy_makahu", css("--car"), "Car 1: Seatoun → Palmerston North → Makahu Saddle (Car 2 joins in Palmy)"),
-  drv("levin_palmy", css("--car"), "Car 2: Levin → Palmerston North, where it joins Car 1"),
+  drv("seatoun_napier_makahu", css("--car"), "Car 1: Seatoun → Napier (Airbnb, Fri 11 Dec) → Makahu Saddle (Sat 12 Dec)"),
+  drv("levin_palmy_makahu", css("--car"), "Car 2: Levin → Palmerston North (collect Leo) → Makahu Saddle"),
   drv("makahu_poronui", css("--merv"), "Merv's van: Makahu Saddle → Poronui"),
 ]).addTo(map);
 
 // Bail-out (Tom N): Venison Tops Hut -> Mangaturutu Hut -> Te Puia Hut -> Mangatutu Hot Springs, then the road back to the cars.
 groups.bail = L.featureGroup([
-  L.polyline(T.bail.coords.map(ll), { color: "#111", weight: 5, opacity: .9, dashArray: "1 9", lineCap: "round" })
+  L.polyline(T.bail.coords.map(ll), { color: "#000", weight: 9, opacity: .55, dashArray: "1 9", lineCap: "round", interactive: false }),
+  L.polyline(T.bail.coords.map(ll), { color: css("--bail"), weight: 5, opacity: 1, dashArray: "1 9", lineCap: "round" })
     .bindPopup(`<b>Bail-out walk: the easier way out</b><br>Venison Tops Hut → Mangaturutu Hut → Te Puia Hut → Mangatutu Hot Springs<br>${T.bail.km} km · ↑${T.bail.up} m ↓${T.bail.down} m · about ${T.bail.h} h (BRouter estimate)`),
   drv("mangatutu_makahu", css("--car"), "Bail-out: fetching the cars, Mangatutu → Makahu Saddle"),
 ]).addTo(map);
@@ -394,17 +422,56 @@ T.points.forEach(p => {
     .bindPopup(`<b>${p.name}</b><br>${p.note}` + (p.url ? `<br><a href="${p.url}" target="_blank" rel="noopener">${p.link || "DOC page"}</a>` : "")).addTo(markers);
   if (p.id === "napier" || p.id === "taupo") m.bindTooltip(p.name, { permanent: true, direction: "right", offset: [12, 0], className: "town-label" });
 });
+// ---- distance labels in each day's colour: the day's total, and km between milestones (camp / hut / river) ----
+const MILE = {
+  d1: ["poronui", "ford_oamaru", "oamaru", "camp1"],
+  d2: ["camp1", "ford_oamaru2", "ford_waitawhero", "ford_boyd_pre", "boyd", "ford_ngaruroro", "camp2"],
+  d3: ["camp2", "tussock", "ford_ngaawapurua", "harkness"],
+  d4: ["harkness", "ford_harkness", "tepuke", "venison"],
+  d5: ["venison", "kawekaj", "makahu"],
+  bail: ["venison", "mangaturutu", "tepuia", "mangatutu"],
+};
+const totLabels = L.layerGroup().addTo(map), segs = [];
+function labelRoute(id, coords, color, cls, totalText, side) {
+  const km = cum(coords), tot = km[km.length - 1];
+  const at = k => coords[Math.max(0, km.findIndex(v => v >= k))];
+  const lab = (c, text, extra) => L.marker(ll(c), { interactive: false, keyboard: false, icon: L.divIcon({ className: "", iconSize: [0, 0],
+    html: `<span class="dlab ${cls} ${extra}" style="--c:${color}">${text}</span>` }) });
+  const t = lab(at(tot / 2), totalText, "dtot " + (side || ""));
+  if (cls === "bail") segs.push({ d: 99, m: t }); else t.addTo(totLabels);
+  const stops = MILE[id].map(pid => {
+    const p = T.points.find(q => q.id === pid); let best = 0, bd = 1e9;
+    coords.forEach((c, i) => { const dd = (c[0] - p.lon) ** 2 + ((c[1] - p.lat) * 1.3) ** 2; if (dd < bd) { bd = dd; best = i; } });
+    return km[best];
+  }).sort((a, b) => a - b);
+  for (let i = 1; i < stops.length; i++) {
+    const d = stops[i] - stops[i - 1];
+    if (d >= 0.25) segs.push({ d, m: lab(at((stops[i] + stops[i - 1]) / 2), d.toFixed(1) + " km", "") });
+  }
+}
+DAYS.forEach(d => labelRoute(d.id, T.walk[d.id].coords, css(d.color), "", `Day ${d.n} · ${T.walk[d.id].km} km`, d.n % 2 ? "l" : "r"));
+labelRoute("bail", T.bail.coords, css("--bail"), "bail", `Bail-out · ${T.bail.km} km`);
+// area view: one total per day (the chips and legend carry them when zoomed right out); zoomed in: km between milestones (every stretch over 1 km, and the short ones when close in)
+const syncLabels = () => {
+  const z = map.getZoom(), minD = z >= 13 ? 0.25 : z >= 11 ? 1 : Infinity;
+  z >= 9 && z < 11 ? totLabels.addTo(map) : map.removeLayer(totLabels);
+  segs.forEach(({ d, m }) => d >= minD ? m.addTo(map) : map.removeLayer(m));
+};
+map.on("zoomend", syncLabels);
+document.querySelectorAll(".legend [data-day]").forEach(e => { const d = DAYS.find(x => x.id === e.dataset.day); e.textContent = `Day ${d.n} · ${T.walk[d.id].km} km`; });
+
 const townLL = T.points.filter(p => p.id === "napier" || p.id === "taupo").map(p => [p.lat, p.lon]);
 
 const walkBounds = L.featureGroup(DAYS.map(d => groups[d.id])).getBounds().pad(0.05);
 const areaBounds = L.latLngBounds(townLL).extend(walkBounds).pad(0.05);
 map.fitBounds(areaBounds);
+syncLabels();
 
 // zoom chips
 const chips = document.getElementById("chips");
 const views = [["Area", () => areaBounds, null], ["Walk", () => walkBounds, null], ["Whole trip", () => L.featureGroup([groups.drive, markers]).getBounds().pad(0.05), null]]
-  .concat(DAYS.map(d => [`Day ${d.n}`, () => groups[d.id].getBounds().pad(0.15), d.color]))
-  .concat([["Shuttle", () => groups.drive.getLayers()[2].getBounds().pad(0.1), "--merv"], ["Bail-out", () => groups.bail.getBounds().pad(0.1), "--ink"]]);
+  .concat(DAYS.map(d => [`Day ${d.n} · ${T.walk[d.id].km} km`, () => groups[d.id].getBounds().pad(0.15), d.color]))
+  .concat([["Shuttle", () => groups.drive.getLayers()[2].getBounds().pad(0.1), "--merv"], ["Bail-out", () => groups.bail.getBounds().pad(0.1), "--bail"]]);
 views.forEach(([label, b, color], i) => {
   const btn = document.createElement("button");
   btn.innerHTML = (color ? `<i style="background:${css(color)}"></i>` : "") + label;
@@ -421,7 +488,7 @@ map.on("locationerror", () => alert("Couldn't get your location."));
 
 // ---- schedule ----
 const sched = document.getElementById("sched");
-const pre = [["03:30", "Car 1 leaves Seatoun (skip if you drove up on Friday)"], ["04:45", "Car 2 leaves Levin"], ["05:35", "Both cars meet in Palmerston North (Seatoun 2 h 05, Levin 45 min): collect Leo, then drive on together"],["07:30", "Fuel and breakfast stop, Hastings or Napier"], ["09:30", "Both cars at Makahu Saddle car park; leave the cars here"], ["10:00", "Merv's van leaves for Poronui with all 9 of us"], ["13:00", "Arrive at the Taharua road end (Helisika hangar)"]];
+const pre = [["04:45", "Car 2 leaves Levin (skip if it drove up on Friday)"], ["05:35", "Car 2 collects Leo in Palmerston North (Levin 45 min) and drives on"], ["07:30", "Car 2: fuel and breakfast stop, Hastings or Napier"], ["08:00", "Car 1 leaves the Napier Airbnb for Makahu Saddle: 69 km, about 1 h 15, the last stretch slow and winding"], ["09:30", "Both cars at Makahu Saddle car park; leave the cars here"], ["10:00", "Merv's van leaves for Poronui with all 9 of us"], ["13:00", "Arrive at the Taharua road end (Helisika hangar)"]];
 let html = "";
 DAYS.forEach(d => {
   const rows = (d.n === 1 ? pre : []).concat(d.plan);

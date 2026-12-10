@@ -100,10 +100,13 @@ out = {"walk": {k: {"coords": v, **stats(v)} for k, v in days.items()}, "drive":
 bail = thin(brouter("bail"))
 bail_props = json.load(open(D / "walk_bail.json"))["features"][0]["properties"]
 out["bail"] = {"coords": bail, **stats(bail), "h": round(int(bail_props["total-time"]) / 3600, 1)}
-for k in ["seatoun_makahu", "seatoun_palmy_makahu", "makahu_poronui", "mangatutu_makahu"]:
+for k in ["seatoun_makahu", "seatoun_palmy_makahu", "seatoun_napier_makahu", "makahu_poronui", "mangatutu_makahu"]:
     r = json.load(open(D / f"drive_{k}.json"))["routes"][0]
     out["drive"][k] = {"km": round(r["distance"]/1000), "min": round(r["duration"]/60),
                        "coords": [[round(x, 4), round(y, 4)] for x, y in thin(r["geometry"]["coordinates"], 0.3)]}
+# Car 1 (Wellington crew) drives up on Fri 11 Dec and sleeps in Napier: record the two legs.
+r = json.load(open(D / "drive_seatoun_napier_makahu.json"))["routes"][0]
+out["drive"]["seatoun_napier_makahu"]["legs"] = [{"km": round(l["distance"]/1000), "min": round(l["duration"]/60)} for l in r["legs"]]
 # Car 2 starts in Levin and joins Car 1 in Palmerston North: keep only the Levin -> Palmy lead-in
 # (the Palmy -> Makahu stretch is already drawn by seatoun_palmy_makahu).
 r = json.load(open(D / "drive_levin_palmy_makahu.json"))["routes"][0]
@@ -113,7 +116,8 @@ j = min(range(len(pts)), key=lambda n: hav(pts[n], PALMY))
 leg = r["legs"][0]
 out["drive"]["levin_palmy"] = {"km": round(leg["distance"]/1000), "min": round(leg["duration"]/60),
                                "coords": [[round(x, 4), round(y, 4)] for x, y in thin(pts[:j+1], 0.3)]}
-out["drive"]["levin_palmy_makahu"] = {"km": round(r["distance"]/1000), "min": round(r["duration"]/60), "coords": []}
+out["drive"]["levin_palmy_makahu"] = {"km": round(r["distance"]/1000), "min": round(r["duration"]/60),
+                                       "coords": [[round(x, 4), round(y, 4)] for x, y in thin(pts, 0.3)]}
 json.dump(out, open(D / "trip_geo.json", "w"), separators=(",", ":"))
 for k, v in out["walk"].items():
     print(k, {kk: vv for kk, vv in v.items() if kk != "coords"}, len(v["coords"]))
