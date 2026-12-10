@@ -118,6 +118,38 @@ out["drive"]["levin_palmy"] = {"km": round(leg["distance"]/1000), "min": round(l
                                "coords": [[round(x, 4), round(y, 4)] for x, y in thin(pts[:j+1], 0.3)]}
 out["drive"]["levin_palmy_makahu"] = {"km": round(r["distance"]/1000), "min": round(r["duration"]/60),
                                        "coords": [[round(x, 4), round(y, 4)] for x, y in thin(pts, 0.3)]}
+# Other DOC tracks near the route (data/doc_tracks.json from scripts/fetch_doc_tracks.py): keep only the stretches
+# that are not on our own route (the five days or the bail-out), as the "adjacent trails / detours" layer.
+LAT0 = -39.15
+KX, KY = 111.32 * math.cos(math.radians(LAT0)), 110.57
+def xy(p):
+    return ((p[0] - 176.2) * KX, (p[1] - LAT0) * KY)
+def dseg(p, a, b):
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    t = max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / ((dx * dx + dy * dy) or 1.0)))
+    return math.hypot(p[0] - (a[0] + t * dx), p[1] - (a[1] + t * dy))
+route = [[xy(c) for c in v["coords"]] for v in out["walk"].values()] + [[xy(c) for c in out["bail"]["coords"]]]
+segs = [(a, b) for r in route for a, b in zip(r, r[1:])]
+NEAR_KM = 0.08
+def near_route(p):
+    q = xy(p)
+    return any(dseg(q, a, b) < NEAR_KM for a, b in segs if abs(a[0] - q[0]) < 1 and abs(a[1] - q[1]) < 1 or abs(b[0] - q[0]) < 1 and abs(b[1] - q[1]) < 1
+               or min(a[0], b[0]) - 1 < q[0] < max(a[0], b[0]) + 1 and min(a[1], b[1]) - 1 < q[1] < max(a[1], b[1]) + 1)
+alt = []
+for t in json.load(open(D / "doc_tracks.json")):
+    c = t["coords"]
+    flags = [near_route(p) for p in c]
+    run = []
+    for p, f in zip(c, flags):
+        if not f:
+            run.append(p)
+        else:
+            if len(run) >= 2: alt.append({"name": t["name"], "type": t["type"], "coords": run})
+            run = []
+    if len(run) >= 2: alt.append({"name": t["name"], "type": t["type"], "coords": run})
+alt = [{**a, "coords": thin(a["coords"], 0.05)} for a in alt if sum(hav(x, y) for x, y in zip(a["coords"], a["coords"][1:])) >= 0.2]
+out["alt"] = alt
+print("alt trails", len(alt), "pieces,", round(sum(hav(x, y) for a in alt for x, y in zip(a["coords"], a["coords"][1:]))), "km")
 json.dump(out, open(D / "trip_geo.json", "w"), separators=(",", ":"))
 for k, v in out["walk"].items():
     print(k, {kk: vv for kk, vv in v.items() if kk != "coords"}, len(v["coords"]))

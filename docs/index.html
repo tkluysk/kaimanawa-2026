@@ -12,7 +12,7 @@
     --ink: #1d2a22; --muted: #5b6b61; --bg: #f6f4ee; --card: #fff; --line: #ddd8cc;
     --accent: #24412f; --warn: #a4471b; --warn-bg: #fbeee5;
     --d1: #c8323f; --d2: #e08a1e; --d3: #188a7c; --d4: #2a6fb0; --d5: #7048a8;
-    --car: #3d3d3d; --merv: #c0128f; --bail: #ffd400;
+    --car: #3d3d3d; --merv: #c0128f; --bail: #ffd400; --alt: #a8cdea;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 52px; }
@@ -116,7 +116,7 @@
   <div id="map" role="region" aria-label="Trip map"></div>
   <div class="legend" style="margin-top:8px">
     <span style="--c:var(--d1)" data-day="d1">Day 1</span><span style="--c:var(--d2)" data-day="d2">Day 2</span><span style="--c:var(--d3)" data-day="d3">Day 3</span><span style="--c:var(--d4)" data-day="d4">Day 4</span><span style="--c:var(--d5)" data-day="d5">Day 5</span>
-    <span class="ford-key">≈ River crossing (tap for its river level)</span><span class="dash" style="--c:var(--car)">Our cars</span><span class="dash" style="--c:var(--merv)">Merv's van</span><span class="dash" style="--c:var(--bail)">Bail-out walk (optional)</span>
+    <span class="ford-key">≈ River crossing (tap for its river level)</span><span class="dash" style="--c:var(--car)">Our cars</span><span class="dash" style="--c:var(--merv)">Merv's van</span><span class="dash" style="--c:var(--bail)">Bail-out walk (optional)</span><span class="dash" style="--c:var(--alt)">Other DOC tracks nearby (possible detours; not our route)</span>
   </div>
   <p class="muted">Tracks are routed along OpenStreetMap paths, so treat them as a guide and navigate by the poles, markers and a paper map. No phone coverage on the track: download the GPX or an offline map before leaving.</p>
   <a class="btn" href="kaimanawa-kaweka-2026.gpx" download>Download GPX (all 5 days, plus the bail-out)</a>
@@ -210,7 +210,7 @@
       <thead><tr><th>Night</th><th>Spot</th><th>Height</th><th>Usual low</th><th>Colder end (1 night in 10)</th><th>Coldest in 11 years</th><th>Nights under 5 °C</th><th>Forecast (10 Dec)</th></tr></thead>
       <tbody>
         <tr><td>Fri 11 Dec</td><td>Napier Airbnb</td><td>6 m</td><td>14.8 °C</td><td>11.4 °C</td><td>9.0 °C</td><td>0 %</td><td>19.9 °C</td></tr>
-        <tr><td>Sat 12 Dec</td><td>Camp 1, Oamaru River</td><td>680 m</td><td>9.9 °C</td><td>6.0 °C</td><td>3.9 °C</td><td>4 %</td><td><b>3.6 °C</b></td></tr>
+        <tr><td>Sat 12 Dec</td><td>Camp 1, Oamaru River</td><td>680 m</td><td>9.9 °C</td><td>6.0 °C</td><td>3.9 °C</td><td>4 %</td><td><b>3.6 °C</b> (colder than all 55 nights)</td></tr>
         <tr><td>Sun 13 Dec</td><td>Camp 2, Ngaruroro River</td><td>940 m</td><td>8.6 °C</td><td>5.1 °C</td><td>2.0 °C</td><td>9 %</td><td><b>2.8 °C</b></td></tr>
         <tr><td>Sun 13 Dec</td><td>Boyd Hut (if the Ngaruroro is up)</td><td>970 m</td><td>8.4 °C</td><td>4.8 °C</td><td>1.8 °C</td><td>15 %</td><td><b>2.7 °C</b></td></tr>
         <tr><td>Mon 14 Dec</td><td>Harkness Hut</td><td>990 m</td><td>7.4 °C</td><td>3.8 °C</td><td>1.1 °C</td><td>18 %</td><td>5.9 °C</td></tr>
@@ -312,7 +312,7 @@
 </section>
 </main>
 <footer>
-  Map data © OpenStreetMap contributors, OpenTopoMap (CC-BY-SA), Esri imagery. Track geometry from OpenStreetMap via BRouter; elevations from BRouter and Open-Meteo. Times are estimates; check DOC for current track conditions.
+  Map data © OpenStreetMap contributors, OpenTopoMap (CC-BY-SA), Esri imagery. Other DOC tracks: Department of Conservation open data (CC BY 4.0). Track geometry from OpenStreetMap via BRouter; elevations from BRouter and Open-Meteo. Times are estimates; check DOC for current track conditions.
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -384,11 +384,16 @@ const topo = L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", { m
 const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap contributors" });
 const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, attribution: "Imagery © Esri" });
 sat.addTo(map);
-L.control.layers({ "Satellite": sat, "Topo": topo, "Street": osm }, null, { position: "topright" }).addTo(map);
+const layersCtl = L.control.layers({ "Satellite": sat, "Topo": topo, "Street": osm }, null, { position: "topright" }).addTo(map);
 L.control.scale({ imperial: false }).addTo(map);
 
 const groups = {};
 const ll = c => [c[1], c[0]];
+// Other DOC tracks near the route (not part of it): possible detours, e.g. round a river that is too high. Drawn first, so under the route.
+const niceTrack = n => n.replace(/ Tk/g, " Track").replace(/ Jtn|Junctn|Jct/g, " junction").replace(/Biv/g, "Bivvy").replace(/Crpk/g, "car park").replace(/Stm/g, "Stream").replace(/Rd/g, "Road").replace(/Tks/g, "Tracks");
+groups.alt = L.featureGroup(T.alt.map(a => L.polyline(a.coords.map(ll), { color: css("--alt"), weight: 3, opacity: .85, dashArray: "6 6" })
+  .bindPopup(`<b>${niceTrack(a.name)}</b><br>${a.type}. A DOC track near ours, not part of our route: a possible detour. Check its condition with DOC before relying on it.`))).addTo(map);
+layersCtl.addOverlay(groups.alt, "Other DOC tracks (not our route)");
 DAYS.forEach(d => {
   const w = T.walk[d.id];
   const line = L.polyline(w.coords.map(ll), { color: css(d.color), weight: 5, opacity: .9 })
@@ -451,10 +456,10 @@ function labelRoute(id, coords, color, cls, totalText, side) {
 }
 DAYS.forEach(d => labelRoute(d.id, T.walk[d.id].coords, css(d.color), "", `Day ${d.n} · ${T.walk[d.id].km} km`, d.n % 2 ? "l" : "r"));
 labelRoute("bail", T.bail.coords, css("--bail"), "bail", `Bail-out · ${T.bail.km} km`);
-// area view: one total per day (the chips and legend carry them when zoomed right out); zoomed in: km between milestones (every stretch over 1 km, and the short ones when close in)
+// area view and day views: one total per day, until zoomed in close (the chips and legend carry them when zoomed right out); zoomed in: km between milestones (every stretch over 1 km, and the short ones when close in)
 const syncLabels = () => {
-  const z = map.getZoom(), minD = z >= 13 ? 0.25 : z >= 11 ? 1 : Infinity;
-  z >= 9 && z < 11 ? totLabels.addTo(map) : map.removeLayer(totLabels);
+  const z = map.getZoom(), minD = z >= 14 ? 0.25 : z >= 13 ? 1 : Infinity;
+  z >= 9 && z < 13 ? totLabels.addTo(map) : map.removeLayer(totLabels);
   segs.forEach(({ d, m }) => d >= minD ? m.addTo(map) : map.removeLayer(m));
 };
 map.on("zoomend", syncLabels);

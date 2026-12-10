@@ -71,6 +71,7 @@ data = {
     "walk": geo["walk"],
     "drive": geo["drive"],
     "bail": geo["bail"],
+    "alt": geo["alt"],
 }
 docs = ROOT / "docs"
 docs.mkdir(exist_ok=True)
