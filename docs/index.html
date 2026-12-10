@@ -110,10 +110,10 @@
   <div id="map" role="region" aria-label="Trip map"></div>
   <div class="legend" style="margin-top:8px">
     <span style="--c:var(--d1)">Day 1</span><span style="--c:var(--d2)">Day 2</span><span style="--c:var(--d3)">Day 3</span><span style="--c:var(--d4)">Day 4</span><span style="--c:var(--d5)">Day 5</span>
-    <span class="ford-key">≈ River crossing (tap for its river level)</span><span class="dash" style="--c:var(--car)">Our cars</span><span class="dash" style="--c:var(--merv)">Merv's van</span>
+    <span class="ford-key">≈ River crossing (tap for its river level)</span><span class="dash" style="--c:var(--car)">Our cars</span><span class="dash" style="--c:var(--merv)">Merv's van</span><span class="dash" style="--c:#111">Bail-out walk (optional)</span>
   </div>
   <p class="muted">Tracks are routed along OpenStreetMap paths, so treat them as a guide and navigate by the poles, markers and a paper map. No phone coverage on the track: download the GPX or an offline map before leaving.</p>
-  <a class="btn" href="kaimanawa-kaweka-2026.gpx" download>Download GPX (all 5 days)</a>
+  <a class="btn" href="kaimanawa-kaweka-2026.gpx" download>Download GPX (all 5 days, plus the bail-out)</a>
 </section>
 
 <section id="schedule">
@@ -253,10 +253,10 @@
         Set it up and test it at home before the trip: first connection can take 30 minutes.</li>
       <li><b>The PLB is the only reliable way to call for help</b> (<a href="https://www.police.govt.nz/faq/im-going-trampinghuntingboating-do-you-recommend-i-take-personal-locator-beacon">Police</a>, <a href="https://www.mountainsafety.org.nz/read/no-service-in-the-outdoors/">Mountain Safety Council</a>). Register it with the trip details, leave the route and dates with someone at home, and make Black Birch Lookout the first check-in on the way out.</li>
       <li><b>Poronui Station</b> is private land: walkers only, no hunting, no mountain bikes; stay on the poled route.</li>
-      <li><b>River crossings</b> (also in the schedule and on each day's elevation profile): Oamaru/Kaipō on day 1 just before Oamaru Hut, side streams on day 2, the Ngaruroro about 2 km past Boyd Hut at the end of day 2 (usually below knee deep, floods quickly after rain), about 30 Ngaawapurua crossings in the last 3 km of day 3, and five more in the first 600 m of day 4. If a river is up, wait; don't cross.</li>
+      <li><b>River crossings</b> (also in the schedule and on each day's elevation profile): Oamaru/Kaipō on day 1 just before Oamaru Hut, on day 2 the Oamaru River (km 5.8), about 5 crossings of the Waitawhero Stream (km 7.1 to 8.3), the Ngaruroro just before Boyd Hut and again about 2 km past it at the end of the day (usually below knee deep, floods quickly after rain), about 30 Ngaawapurua crossings in the last 3 km of day 3, and five more in the first 600 m of day 4. If a river is up, wait; don't cross.</li>
       <li><b>River levels</b>: watch FlowRate in the days before: <a href="https://flowrate.co.nz/river/mohaka-river/poronui-station"><b>Mohaka at Poronui Station</b></a> (day 1) and <a href="https://flowrate.co.nz/river/ngaruroro-river/kuripapango"><b>Ngaruroro at Kuripapango</b></a> (days 2 to 4). The crossings are marked ≈ on the map. Rule of thumb: <b>over 20 cumecs is too high</b>. For comparison, on 28 Nov they were 2.9 and 7.5.</li>
       <li><b>Kaweka tops</b> (days 4 and 5) are exposed above the bushline. Don't cross in strong wind or poor visibility; huts at Venison Tops, Mangaturutu and Ballard are nearby for shelter.</li>
-      <li id="bailout"><b>Easier way out (bail-out): Mangaturutu Hut to Te Puia and out to Mangatutu</b> (Tom N). Drop down from <a href="https://www.doc.govt.nz/parks-and-recreation/places-to-go/hawkes-bay/places/kaweka-forest-park/things-to-do/huts/mangaturutu-hut/">Mangaturutu Hut</a> instead of finishing the tops. <b>The cars are at Makahu Saddle, not at Mangatutu</b>, so two people would have to hitch or walk round to the other road end to fetch them, and the rest wait. I haven't worked out that distance or the time; sort it before relying on it. Worth deciding on the morning of day 4 or at Venison Tops on day 5, especially if Wed 16 comes in wet and windy.</li>
+      <li id="bailout"><b>Easier way out (bail-out): Mangaturutu Hut to Te Puia and out to Mangatutu</b> (Tom N). Drop down from <a href="https://www.doc.govt.nz/parks-and-recreation/places-to-go/hawkes-bay/places/kaweka-forest-park/things-to-do/huts/mangaturutu-hut/">Mangaturutu Hut</a> instead of finishing the tops. <b>The cars are at Makahu Saddle, not at Mangatutu</b>, so two people would have to hitch or walk round to the other road end to fetch them, and the rest wait. It's the dotted black line on the map (a chip zooms to it). From Venison Tops Hut it routes to about 22.5 km and 6 h of walking (BRouter, so rough), with about 900 m of climbing first, then 1,900 m down to Mangatutu. The road from Mangatutu Hot Springs round to Makahu Saddle is about 32 km, an hour by car with no traffic. Where it starts depends on where you leave the route; I started it at Venison Tops Hut. Check it with DOC before relying on it. Worth deciding on the morning of day 4 or at Venison Tops on day 5, especially if Wed 16 comes in wet and windy.</li>
       <li>Hunters use these huts; wear something bright.</li>
       <li><b>AllTrails</b>: Tom N's maps show each day's distance and climb, and there's a <a href="https://www.alltrails.com/lists/kaimanawa-kaweka-traverse-9abd7a0">Kaimanawa–Kaweka traverse list</a>.</li>
     </ul>
@@ -315,10 +315,10 @@ const DAYS = [
     text: "Flat and easy, but long after the early start. A poled route across Poronui Station farmland and gravel tracks to the Mohaka River, then a newer track to Oamaru Hut with one crossing of the Kaipō/Oamaru River just before the hut. Lots of side tracks on the station: follow the DOC poles. From the hut, carry on about an hour up the Oamaru valley to the camp.",
     warn: "River crossing just before the hut: fine at normal flow, don't cross if it's up." },
   { id: "d2", n: 2, date: "Sun 13 Dec", title: "Oamaru River camp → Boyd Hut → Ngaruroro camp", color: "--d2", docs: ["oamaru", "boyd", "track"], est: "5–6 h", doc: "DOC: Oamaru Hut to Boyd Hut 4–6 h, 16 km; we start an hour in and finish 45 min past Boyd",
-    plan: [["08:30", "Pack up and leave camp"], ["11:30", "Lunch on the flats near the saddle (side streams on the way: normally easy)"], ["13:30", "Boyd Hut: break, and look at the Ngaruroro"], ["14:05", "<span class=\"xing\">≈ River crossing:</span> the Ngaruroro, about 2 km past the hut (km 12.6), then two smaller channels. If it's up, camp at Boyd Hut and cross in the morning"], ["14:15", "Camp on the river, about 45 min past the hut"]],
-    fords: [{ pt: "ford_ngaruroro", short: "Ngaruroro River" }],
-    text: "Up the rest of the Oamaru valley on poled river flats, then over the low saddle into the Ngaruroro headwaters to Boyd Hut (16 bunks, airstrip). Grass on the flats can be head high, which makes the poles hard to spot. From the hut the track towards Tussock Hut drops to the Ngaruroro and fords it about 2 km on; the camp is a great spot on the river about 45 min past Boyd.",
-    warn: "Ngaruroro ford near the end of the day: usually below knee deep, but it floods quickly after rain. If it's up, camp by Boyd Hut instead and cross in the morning. Elevations for this day come from a coarse terrain model and are approximate." },
+    plan: [["08:30", "Pack up and leave camp"], ["11:10", "<span class=\"xing\">≈ River crossing:</span> the Oamaru River, about 5.8 km in, with the Waitawhero Stream joining beside it. DOC says the upper Kaipō has numerous crossings and log jams, so allow extra time"], ["11:30", "Lunch on the flats near the saddle"], ["12:15", "<span class=\"xing\">≈ Stream crossings:</span> the Waitawhero Stream, about 5 crossings between km 7.1 and 8.3 on the way down"], ["13:05", "<span class=\"xing\">≈ River crossing:</span> the braided Ngaruroro, about 0.8 km before Boyd Hut (km 9.9). Pick the best line; if it's up, wait or look upstream"], ["13:30", "Boyd Hut: break, and look at the Ngaruroro"], ["14:05", "<span class=\"xing\">≈ River crossing:</span> the Ngaruroro, about 2 km past the hut (km 12.6), then two smaller channels. If it's up, camp at Boyd Hut and cross in the morning"], ["14:15", "Camp on the river, about 45 min past the hut"]],
+    fords: [{ pt: "ford_oamaru2", short: "Oamaru River" }, { pt: "ford_waitawhero", short: "Waitawhero, ~5", from: 7.1, to: 8.3 }, { pt: "ford_boyd_pre", short: "Ngaruroro (before Boyd)" }, { pt: "ford_ngaruroro", short: "Ngaruroro River" }],
+    text: "Up the rest of the Oamaru valley on poled river flats, crossing the Oamaru River about 5.8 km in, then over the low saddle and down the Waitawhero Stream (about 5 crossings) into the Ngaruroro headwaters. The braided Ngaruroro is crossed again just before Boyd Hut (16 bunks, airstrip). Grass on the flats can be head high, which makes the poles hard to spot. From the hut the track towards Tussock Hut drops to the Ngaruroro and fords it about 2 km on; the camp is a great spot on the river about 45 min past Boyd.",
+    warn: "A wet day for feet: about 8 crossings in all. The Oamaru River (km 5.8), about 5 crossings of the Waitawhero Stream (km 7.1 to 8.3), the braided Ngaruroro just before Boyd Hut (km 9.9), and the Ngaruroro again about 2 km past the hut at the end of the day: usually below knee deep, but it floods quickly after rain, and it rains on Sat 12 (day 1). If the river is up, wait; the last ford can be left until the morning by camping by Boyd Hut. The crossing positions come from OpenStreetMap river lines, so they are approximate. Elevations for this day come from a coarse terrain model and are approximate." },
   { id: "d3", n: 3, date: "Mon 14 Dec", title: "Ngaruroro camp → Tussock Hut → Harkness Hut", color: "--d3", docs: ["boyd", "tussock", "harkness", "kaw"], est: "4–5 h", doc: "DOC: Boyd to Tussock 3 h (we start 45 min in), Tussock to Harkness 2–3 h",
     plan: [["08:30", "Leave camp on the Ngaruroro"], ["10:45", "Tussock Hut: morning tea or early lunch"], ["12:00", "<span class=\"xing\">≈ Stream crossings:</span> the Ngaawapurua Stream, about 30 crossings through scrub over the last 3 km (km 6.2 to 9.2)"], ["13:15", "Arrive at Harkness Hut, set up camp"], ["Night", "<b>Tane's birthday.</b> A chocolate pudding is coming; he doesn't want a fuss, but bring something yum to share"]],
     fords: [{ pt: "ford_ngaawapurua", short: "Ngaawapurua, ~30 crossings", last: 3 }],
@@ -376,6 +376,13 @@ groups.drive = L.featureGroup([
   drv("makahu_poronui", css("--merv"), "Merv's van: Makahu Saddle → Poronui"),
 ]).addTo(map);
 
+// Bail-out (Tom N): Venison Tops Hut -> Mangaturutu Hut -> Te Puia Hut -> Mangatutu Hot Springs, then the road back to the cars.
+groups.bail = L.featureGroup([
+  L.polyline(T.bail.coords.map(ll), { color: "#111", weight: 5, opacity: .9, dashArray: "1 9", lineCap: "round" })
+    .bindPopup(`<b>Bail-out walk: the easier way out</b><br>Venison Tops Hut → Mangaturutu Hut → Te Puia Hut → Mangatutu Hot Springs<br>${T.bail.km} km · ↑${T.bail.up} m ↓${T.bail.down} m · about ${T.bail.h} h (BRouter estimate)`),
+  drv("mangatutu_makahu", css("--car"), "Bail-out: fetching the cars, Mangatutu → Makahu Saddle"),
+]).addTo(map);
+
 const icon = (kind) => {
   const m = { start: ["▶", "#c8323f"], car: ["P", "#3d3d3d"], camp: ["⛺", "#24412f"], hut: ["⌂", "#8a6d3b"], peak: ["▲", "#7048a8"], town: ["●", "#3d3d3d"], ford: ["≈", "#1f6fb2"] }[kind];
   return L.divIcon({ className: "", iconSize: [26, 26], iconAnchor: [13, 13], popupAnchor: [0, -12],
@@ -397,7 +404,7 @@ map.fitBounds(areaBounds);
 const chips = document.getElementById("chips");
 const views = [["Area", () => areaBounds, null], ["Walk", () => walkBounds, null], ["Whole trip", () => L.featureGroup([groups.drive, markers]).getBounds().pad(0.05), null]]
   .concat(DAYS.map(d => [`Day ${d.n}`, () => groups[d.id].getBounds().pad(0.15), d.color]))
-  .concat([["Shuttle", () => groups.drive.getLayers()[2].getBounds().pad(0.1), "--merv"]]);
+  .concat([["Shuttle", () => groups.drive.getLayers()[2].getBounds().pad(0.1), "--merv"], ["Bail-out", () => groups.bail.getBounds().pad(0.1), "--ink"]]);
 views.forEach(([label, b, color], i) => {
   const btn = document.createElement("button");
   btn.innerHTML = (color ? `<i style="background:${css(color)}"></i>` : "") + label;
@@ -431,7 +438,8 @@ function fordSpans(d) {
   return (d.fords || []).map(f => {
     const p = T.points.find(q => q.id === f.pt);
     let a, b;
-    if (f.last) { a = Math.max(0, tot - f.last); b = tot; }
+    if (f.from != null) { a = f.from; b = f.to; }
+    else if (f.last) { a = Math.max(0, tot - f.last); b = tot; }
     else if (f.first) { a = 0; b = f.first; }
     else {
       let best = 0, bd = 1e9;
@@ -451,11 +459,11 @@ function profile(coords, color, fords) {
   const kmMax = km[km.length - 1];
   for (let k = 0; k <= kmMax; k += 2) grid += `<text x="${x(k) - 4}" y="${H - 4}" font-size="10" fill="#7a857e">${k}</text>`;
   let bands = "", marks = "";
-  (fords || []).forEach(f => {
+  (fords || []).forEach((f, fi) => {
     const x0 = x(f.a), x1 = Math.max(x(f.b), x0 + 3), mid = (x0 + x1) / 2, pct = mid / W * 100;
     bands += `<rect x="${(x0 - (x1 - x0 < 4 ? 1.5 : 0)).toFixed(1)}" y="6" width="${(x1 - x0).toFixed(1)}" height="${H - 26}" fill="#1f6fb2" fill-opacity="${f.a === f.b ? .55 : .22}"/>`;
     const pos = pct > 70 ? `right:${(100 - pct).toFixed(1)}%;transform:translateX(50%)` : pct < 15 ? `left:${pct.toFixed(1)}%;transform:translateX(-30%)` : `left:${pct.toFixed(1)}%`;
-    marks += `<span class="xmark" style="${pos}">≈ ${f.short}</span>`;
+    marks += `<span class="xmark" style="${pos};top:${fords.length > 2 ? (fi % 2) * 17 : 0}px">≈ ${f.short}</span>`;
   });
   return `<div class="prof"><svg class="profile" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Elevation profile">${grid}${bands}
     <polygon points="${x(0)},${y(lo)} ${pts} ${x(kmMax)},${y(lo)}" fill="${color}" fill-opacity=".18"/>

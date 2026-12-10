@@ -95,7 +95,12 @@ def stats(c):
             "min": min(p[2] for p in c), "max": max(p[2] for p in c)}
 
 out = {"walk": {k: {"coords": v, **stats(v)} for k, v in days.items()}, "drive": {}}
-for k in ["seatoun_makahu", "seatoun_palmy_makahu", "makahu_poronui"]:
+# Bail-out option (Tom N, Dec 2026): Venison Tops Hut -> Mangaturutu Hut -> Te Puia Hut -> Mangatutu Hot Springs
+# road end, routed with BRouter (hiking-mountain) through those four points. Not part of the five days.
+bail = thin(brouter("bail"))
+bail_props = json.load(open(D / "walk_bail.json"))["features"][0]["properties"]
+out["bail"] = {"coords": bail, **stats(bail), "h": round(int(bail_props["total-time"]) / 3600, 1)}
+for k in ["seatoun_makahu", "seatoun_palmy_makahu", "makahu_poronui", "mangatutu_makahu"]:
     r = json.load(open(D / f"drive_{k}.json"))["routes"][0]
     out["drive"][k] = {"km": round(r["distance"]/1000), "min": round(r["duration"]/60),
                        "coords": [[round(x, 4), round(y, 4)] for x, y in thin(r["geometry"]["coordinates"], 0.3)]}
@@ -112,6 +117,7 @@ out["drive"]["levin_palmy_makahu"] = {"km": round(r["distance"]/1000), "min": ro
 json.dump(out, open(D / "trip_geo.json", "w"), separators=(",", ":"))
 for k, v in out["walk"].items():
     print(k, {kk: vv for kk, vv in v.items() if kk != "coords"}, len(v["coords"]))
+print("bail", {kk: vv for kk, vv in out["bail"].items() if kk != "coords"}, len(out["bail"]["coords"]))
 for k, v in out["drive"].items():
     print(k, v["km"], v["min"], len(v["coords"]))
 kj = max(days["d5"], key=lambda p: p[2]); print("Kaweka J approx", kj)

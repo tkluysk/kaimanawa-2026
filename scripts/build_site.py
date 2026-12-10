@@ -26,6 +26,9 @@ URLS = {
     "mangaturutu": KAW + "/things-to-do/huts/mangaturutu-hut/",
     "ford_oamaru": "https://flowrate.co.nz/river/mohaka-river/poronui-station",
     "ford_ngaruroro": "https://flowrate.co.nz/river/ngaruroro-river/kuripapango",
+    "ford_oamaru2": "https://flowrate.co.nz/river/mohaka-river/poronui-station",
+    "ford_waitawhero": "https://flowrate.co.nz/river/ngaruroro-river/kuripapango",
+    "ford_boyd_pre": "https://flowrate.co.nz/river/ngaruroro-river/kuripapango",
     "ford_ngaawapurua": "https://flowrate.co.nz/river/ngaruroro-river/kuripapango",
     "ford_harkness": "https://flowrate.co.nz/river/ngaruroro-river/kuripapango",
     "ballard": KAW + "/things-to-do/huts/ballard-hut/",
@@ -45,6 +48,9 @@ POINTS = [
     ("boyd", "Boyd Hut", -39.1545, 176.1694, "hut", "Day 2 passes here: serviced hut, 16 bunks, airstrip. The camp is about 45 min further on."),
     ("camp2", "Camp 2: Ngaruroro River", -39.17424, 176.17997, "camp", "Night 2 (Sun 13 Dec). A great spot on the Ngaruroro, about 45 min (2.6 km) past Boyd Hut, past the ford. Position approximate."),
     ("ford_oamaru", "River crossing: Kaipō/Oamaru River", -39.0726, 176.2683, "ford", "Day 1, just before Oamaru Hut (position approximate). Fine at normal flow; don't cross if it's up. Nearest gauge: Mohaka at Poronui Station."),
+    ("ford_oamaru2", "River crossing: Oamaru River (day 2)", -39.12474, 176.1933, "ford", "About 5.8 km in: the track crosses the Oamaru River here, with the Waitawhero Stream joining beside it. Position taken from the OpenStreetMap river line, so approximate. DOC says the upper Kaipō (Oamaru) has numerous crossings and log jams. Nearest gauge: Mohaka at Poronui Station."),
+    ("ford_waitawhero", "Stream crossings: Waitawhero Stream", -39.1410, 176.1945, "ford", "The track zigzags across the Waitawhero Stream about 5 times on the way down towards Boyd Hut. Positions approximate. No gauge on the stream; the Ngaruroro at Kuripapango shows how wet the catchment is."),
+    ("ford_boyd_pre", "River crossing: Ngaruroro River, before Boyd Hut", -39.1507, 176.1764, "ford", "About 0.8 km before Boyd Hut: the track crosses the braided Ngaruroro (several channels) to reach the hut on the far side. Taken from the OpenStreetMap track and river lines, so the exact ford isn't known: look for the best line when you get there. Gauge downstream: Ngaruroro at Kuripapango."),
     ("ford_ngaruroro", "River crossing: Ngaruroro River", -39.1692, 176.1794, "ford", "End of day 2, about 2 km past Boyd Hut, with two smaller channels in the next km. Usually below knee deep; floods quickly after rain. If it's up, camp at Boyd Hut. Gauge downstream: Ngaruroro at Kuripapango."),
     ("ford_ngaawapurua", "Stream crossings: Ngaawapurua Stream", -39.1958, 176.2296, "ford", "Day 3, the last 3 km into Harkness Hut: about 30 crossings through scrub. Easy at normal flow. No gauge on the stream; the Ngaruroro at Kuripapango shows how wet the catchment is."),
     ("ford_harkness", "Stream crossings past Harkness Hut", -39.1954, 176.2430, "ford", "Start of day 4: five crossings in the first 600 m before the climb. Same stream system as day 3."),
@@ -53,7 +59,9 @@ POINTS = [
     ("venison", "Venison Tops Hut (Tira Lodge)", -39.2472, 176.3217, "camp", "Night 4 (Tue 15 Dec). On the edge of the Kaweka tops. DOC alert: broken water tap; a crew is due to fix it on 14 Dec. If it isn't fixed, take the tank lid off and reach in."),
     ("kawekaj", "Kaweka J, 1724 m", -39.2762, 176.3819, "peak", "Highest point of the trip; memorial cairn. Exposed tops."),
     ("tepuke", "Te Pukeohikarua (Te Puke) Hut", -39.1935, 176.2766, "hut", "Day 4 passes here after about 4 km: a good first break."),
-    ("mangaturutu", "Mangaturutu Hut", -39.2192, 176.3299, "hut", "Other hut nearby (shelter option)."),
+    ("mangaturutu", "Mangaturutu Hut", -39.2192, 176.3299, "hut", "Shelter option, and the start of the easier way out: down to Te Puia Hut and out to Mangatutu (dotted line)."),
+    ("tepuia", "Te Puia Hut (Te Puia Lodge)", -39.1724, 176.4098, "hut", "Bail-out option: on the way from Mangaturutu Hut down to Mangatutu."),
+    ("mangatutu", "Mangatutu Hot Springs road end (bail-out exit)", -39.1827, 176.4587, "car", "End of the bail-out walk. The cars are at Makahu Saddle, about 32 km and an hour away by road: two people would have to hitch or get a lift round to fetch them."),
     ("ballard", "Ballard Hut", -39.2380, 176.3698, "hut", "Other hut nearby (shelter option)."),
 ]
 
@@ -62,6 +70,7 @@ data = {
                     link="River level on FlowRate" if p[4] == "ford" else "DOC page") for p in POINTS],
     "walk": geo["walk"],
     "drive": geo["drive"],
+    "bail": geo["bail"],
 }
 docs = ROOT / "docs"
 docs.mkdir(exist_ok=True)
@@ -87,6 +96,9 @@ for k, name in DAY_NAMES.items():
     out.append(f"<trk><name>{escape(name)}</name><trkseg>")
     out += [f'<trkpt lat="{c[1]}" lon="{c[0]}"><ele>{c[2]}</ele></trkpt>' for c in geo["walk"][k]["coords"]]
     out.append("</trkseg></trk>")
+out.append("<trk><name>Bail-out option (not part of the 5 days): Venison Tops Hut via Mangaturutu Hut and Te Puia Hut to Mangatutu Hot Springs</name><trkseg>")
+out += [f'<trkpt lat="{c[1]}" lon="{c[0]}"><ele>{c[2]}</ele></trkpt>' for c in geo["bail"]["coords"]]
+out.append("</trkseg></trk>")
 out.append("</gpx>")
 (docs / "kaimanawa-kaweka-2026.gpx").write_text("\n".join(out), encoding="utf-8")
 print("wrote", docs / "trip-data.js", docs / "kaimanawa-kaweka-2026.gpx")
