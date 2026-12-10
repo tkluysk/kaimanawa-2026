@@ -73,11 +73,33 @@ def hav_km(a, b):
     h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin(math.radians(b[0] - a[0]) / 2) ** 2
     return 12742 * math.asin(math.sqrt(h))
 huts_doc = json.load(open(ROOT / "data" / "doc_huts.json", encoding="utf-8"))
+
+def get_heights(coords):
+    """Heights in m for (lat, lon) pairs from the Open-Meteo elevation API, cached in data/hut_elev.json."""
+    import urllib.parse, urllib.request
+    cache_file = ROOT / "data" / "hut_elev.json"
+    cache = json.load(open(cache_file)) if cache_file.exists() else {}
+    key = lambda c: f"{c[0]:.4f},{c[1]:.4f}"
+    todo = [c for c in coords if key(c) not in cache]
+    for i in range(0, len(todo), 100):
+        chunk = todo[i:i + 100]
+        q = urllib.parse.urlencode({"latitude": ",".join(str(c[0]) for c in chunk), "longitude": ",".join(str(c[1]) for c in chunk)})
+        req = urllib.request.Request("https://api.open-meteo.com/v1/elevation?" + q, headers={"User-Agent": "kaimanawa-trip-planner"})
+        for c, e in zip(chunk, json.load(urllib.request.urlopen(req, timeout=30))["elevation"]):
+            cache[key(c)] = e
+    if todo:
+        json.dump(cache, open(cache_file, "w"))
+    return {key(c): round(cache[key(c)] / 10) * 10 for c in coords}
+
+heights = get_heights([(p[2], p[3]) for p in POINTS if p[4] in ("hut", "camp")] + [(h["lat"], h["lon"]) for h in huts_doc])
+hkey = lambda lat, lon: f"{lat:.4f},{lon:.4f}"
 points = []
 used = set()
 for p in POINTS:
     d = dict(zip(["id", "name", "lat", "lon", "kind", "note"], p), url=URLS.get(p[0], ""),
              link="River level on FlowRate" if p[4] == "ford" else "DOC page")
+    if p[4] in ("hut", "camp"):
+        d["ele"] = heights[hkey(p[2], p[3])]
     if p[4] in ("hut", "camp", "car"):
         best = min(huts_doc, key=lambda h: hav_km([p[3], p[2]], [h["lon"], h["lat"]]))
         if hav_km([p[3], p[2]], [best["lon"], best["lat"]]) < 0.3 and best["bunks"]:
@@ -85,6 +107,8 @@ for p in POINTS:
             used.add(best["name"])
     points.append(d)
 # Other DOC huts in the area (not already a marker on the map), shown subtly
+for h in huts_doc:
+    h["ele"] = heights[hkey(h["lat"], h["lon"])]
 others = [h for h in huts_doc if h["name"] not in used and not any(
     hav_km([h["lon"], h["lat"]], [q[3], q[2]]) < 0.3 for q in POINTS if q[4] in ("hut", "camp", "car"))]
 
@@ -97,7 +121,6 @@ data = {
     "alt": geo["alt"],
     "bail2": geo["bail2"],
     "peaks": geo["peaks"],
-    "junctions": geo["junctions"],
 }
 docs = ROOT / "docs"
 docs.mkdir(exist_ok=True)

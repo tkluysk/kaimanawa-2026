@@ -89,11 +89,6 @@
   .zl .mk.sub .bk { display: block; }
   .mk .pk { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); margin-left: 3px; font: 700 .7rem/1 system-ui, sans-serif; color: #fff; text-shadow: 0 0 2px #000, 0 0 3px #000, 0 0 3px #000; white-space: nowrap; display: none; }
   .zm .mk .pk.maj, .zl .mk .pk { display: block; }
-  .jn { display: none; position: relative; width: 100%; height: 100%; }
-  .zl .jn { display: block; }
-  .jn i { position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; transform: rotate(45deg); border: 1.5px solid #fff; background: rgba(0,0,0,.35); box-shadow: 0 0 2px #000; }
-  .jn span { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); margin-left: 5px; font: 600 .66rem/1 system-ui, sans-serif; color: #fff; text-shadow: 0 0 2px #000, 0 0 3px #000, 0 0 3px #000; white-space: nowrap; display: none; }
-  .zj .jn span { display: block; }
   #map-sec.fs { position: fixed; inset: 0; z-index: 3000; margin: 0; padding: 8px; height: 100vh; height: 100dvh; background: var(--bg); display: flex; flex-direction: column; overflow: hidden; }
   #map-sec.fs > h2, #map-sec.fs > p.muted, #map-sec.fs > .btn { display: none; }
   #map-sec.fs .chips { margin: 0 0 6px; flex: none; }
@@ -140,7 +135,7 @@
   <div id="map" role="region" aria-label="Trip map"></div>
   <div class="legend" style="margin-top:8px">
     <span style="--c:var(--d1)" data-day="d1">Day 1</span><span style="--c:var(--d2)" data-day="d2">Day 2</span><span style="--c:var(--d3)" data-day="d3">Day 3</span><span style="--c:var(--d4)" data-day="d4">Day 4</span><span style="--c:var(--d5)" data-day="d5">Day 5</span>
-    <span class="ford-key">≈ River crossing (tap for its river level)</span><span class="dash" style="--c:var(--car)">Our cars</span><span class="dash" style="--c:var(--merv)">Merv's van</span><span class="dash" style="--c:var(--bail)">Bail-out walk (optional)</span><span class="dash" style="--c:var(--alt)">Other DOC tracks nearby (possible detours; not our route)</span><span class="ford-key" style="color:#8a5a1e">⌂ hut: the number is its bunks (small pale ones are other huts nearby)</span><span class="ford-key" style="color:#5b3b8c">▲ peak and its height</span><span class="ford-key" style="color:#1f6b37"><b>Big green tent = a camp night</b></span><span class="ford-key" style="color:#8a5a1e"><b>Big brown house = a hut night</b></span><span class="ford-key" style="color:#3d5a80"><b>Big blue house = the Napier Airbnb</b></span> (the number is the night)<span class="ford-key" style="color:#555">◇ trail junction and its height (zoom in)</span>
+    <span class="ford-key">≈ River crossing (tap for its river level)</span><span class="dash" style="--c:var(--car)">Our cars</span><span class="dash" style="--c:var(--merv)">Merv's van</span><span class="dash" style="--c:var(--bail)">Bail-out walk (optional)</span><span class="dash" style="--c:var(--alt)">Other DOC tracks nearby (possible detours; not our route)</span><span class="ford-key" style="color:#8a5a1e">⌂ hut: bunks · height (small pale ones are other huts nearby; heights are approximate)</span><span class="ford-key" style="color:#5b3b8c">▲ peak and its height</span><span class="ford-key" style="color:#1f6b37"><b>Big green tent = a camp night</b></span><span class="ford-key" style="color:#8a5a1e"><b>Big brown house = a hut night</b></span><span class="ford-key" style="color:#3d5a80"><b>Big blue house = the Napier Airbnb</b></span> (the number is the night)
   </div>
   <p class="muted">Tracks are routed along OpenStreetMap paths, so treat them as a guide and navigate by the poles, markers and a paper map. No phone coverage on the track: download the GPX or an offline map before leaving.</p>
   <a class="btn" href="kaimanawa-kaweka-2026.gpx" download>Download GPX (all 5 days, plus the bail-out)</a>
@@ -228,7 +223,7 @@
     <p><b>In short:</b> expect mild days, cold nights near freezing on the tops, and rain on about half the days. A whole dry week is the exception, so plan on at least one wet day, and don't plan on a dry river on the days after rain. Sudden southerly changes can bring snow showers to the tops even in December: <a href="https://www.doc.govt.nz/parks-and-recreation/places-to-go/hawkes-bay/places/kaweka-forest-park/things-to-do/huts/venison-tops-hut-tira-lodge/">DOC</a> notes brief snowfalls at Venison Tops (1430 m) in cold southerlies and strong north-westerlies, and says on the <a href="https://www.doc.govt.nz/parks-and-recreation/places-to-go/hawkes-bay/places/kaweka-forest-park/things-to-do/huts/makahu-saddle-hut/">Makahu Saddle Hut</a> page that winds above 180 km/h on the tops are not uncommon.</p>
 
     <h3 style="margin-top:14px">Night temperatures at the overnight spots</h3>
-    <p class="muted">The overnight low (20:00 to 08:00) on the nights of 11 to 15 Dec in each of 2015 to 2025 (55 nights), from the same ERA5 data as above at each spot's own height (from the route data and a terrain model), plus the 10 Dec forecast for the night we'd be there. It is a model, so the river-flat camps (1 and 2) will be a few degrees colder than shown on a clear still night, because cold air pools there.</p>
+    <p class="muted">The overnight low (20:00 to 08:00) on the nights of 11 to 15 Dec in each of 2015 to 2025 (55 nights), from the same ERA5 data as above at each spot's own height (from the route data and a terrain model; the map labels use a terrain model alone, so they can differ by a few tens of metres), plus the 10 Dec forecast for the night we'd be there. It is a model, so the river-flat camps (1 and 2) will be a few degrees colder than shown on a clear still night, because cold air pools there.</p>
     <div style="overflow-x:auto">
     <table>
       <thead><tr><th>Night</th><th>Spot</th><th>Height</th><th>Usual low</th><th>Colder end (1 night in 10)</th><th>Coldest in 11 years</th><th>Nights under 5 °C</th><th>Forecast (10 Dec)</th></tr></thead>
@@ -465,7 +460,7 @@ function mkIcon(kind, extra, cls, color, size) {
   return L.divIcon({ className: "", iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2], popupAnchor: [0, -sz / 2],
     html: `<div class="mk ${cls || ""}">${pict[kind](color || KCOL[kind], sz)}${extra || ""}</div>` });
 }
-const bunkTag = n => n ? `<span class="bk">${n}</span>` : "";
+const bunkTag = (n, ele) => n || ele ? `<span class="bk">${[n, ele ? ele + " m" : ""].filter(Boolean).join(" · ")}</span>` : "";
 // The intended overnight places: bigger, with the night number and clearly a camp (tent) or a hut (house)
 const STAYS = {
   napier: { n: "", t: "Airbnb", label: "Fri · Airbnb" },
@@ -474,37 +469,33 @@ const STAYS = {
   harkness: { n: 3, t: "Hut", label: "Night 3 · Hut" },
   venison: { n: 4, t: "Hut", label: "Night 4 · Hut" },
 };
-function stayIcon(st, bunks) {
+function stayIcon(st, bunks, ele) {
   const hut = st.t !== "Camp", col = st.t === "Hut" ? "#8a5a1e" : st.t === "Airbnb" ? "#3d5a80" : "#1f6b37", sz = 32;
   return L.divIcon({ className: "", iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2], popupAnchor: [0, -sz / 2],
-    html: `<div class="mk st" style="--c:${col}">${pict[hut ? "hut" : "camp"](col, sz)}${st.n ? `<span class="stn">${st.n}</span>` : ""}<span class="stl">${st.label}${bunks ? " · " + bunks + " bunks" : ""}</span></div>` });
+    html: `<div class="mk st" style="--c:${col}">${pict[hut ? "hut" : "camp"](col, sz)}${st.n ? `<span class="stn">${st.n}</span>` : ""}<span class="stl">${st.label}${bunks ? " · " + bunks + " bunks" : ""}${ele ? " · " + ele + " m" : ""}</span></div>` });
 }
 const markers = L.featureGroup().addTo(map);
 T.points.forEach(p => {
   if (p.kind === "peak") return; // drawn with the other peaks below
-  const extra = p.kind === "hut" || p.kind === "camp" ? bunkTag(p.bunks) : "";
+  const extra = p.kind === "hut" || p.kind === "camp" ? bunkTag(p.bunks, p.ele) : "";
   const st = STAYS[p.id];
-  const m = L.marker([p.lat, p.lon], { icon: st ? stayIcon(st, p.bunks) : mkIcon(p.kind, extra), title: p.name, zIndexOffset: st ? 800 : 0 })
-    .bindPopup(`<b>${p.name}</b>${p.bunks ? ` · ${p.bunks} bunks` : ""}<br>${p.note}` + (p.url ? `<br><a href="${p.url}" target="_blank" rel="noopener">${p.link || "DOC page"}</a>` : "")).addTo(markers);
+  const m = L.marker([p.lat, p.lon], { icon: st ? stayIcon(st, p.bunks, p.ele) : mkIcon(p.kind, extra), title: p.name, zIndexOffset: st ? 800 : 0 })
+    .bindPopup(`<b>${p.name}</b>${p.bunks ? ` · ${p.bunks} bunks` : ""}${p.ele ? ` · about ${p.ele} m` : ""}<br>${p.note}` + (p.url ? `<br><a href="${p.url}" target="_blank" rel="noopener">${p.link || "DOC page"}</a>` : "")).addTo(markers);
   if (p.id === "napier" || p.id === "taupo") m.bindTooltip(p.name, { permanent: true, direction: p.id === "napier" ? "left" : "right", offset: [p.id === "napier" ? -18 : 8, 0], className: "town-label" });
 });
-// Peaks near the route with their heights (OpenStreetMap), and the heights at trail junctions.
+// Peaks near the route with their heights (OpenStreetMap).
 const peakLayer = L.layerGroup().addTo(map);
 T.peaks.forEach(q => {
   const kj = q.name === "Kaweka J" ? T.points.find(p => p.id === "kawekaj") : null;
   L.marker([q.lat, q.lon], { icon: mkIcon("peak", `<span class="pk${q.ele >= 1600 ? " maj" : ""}">${q.name} ${q.ele} m</span>`), title: q.name })
     .bindPopup(`<b>${q.name}</b> · ${q.ele} m` + (kj ? `<br>${kj.note}<br><a href="${kj.url}" target="_blank" rel="noopener">${kj.link}</a>` : `<br>Peak near our route (height from OpenStreetMap).`)).addTo(peakLayer);
 });
-const juncLayer = L.layerGroup().addTo(map);
-T.junctions.forEach(j => L.marker([j.lat, j.lon], { zIndexOffset: -500, icon: L.divIcon({ className: "", iconSize: [8, 8], iconAnchor: [4, 4], html: `<div class="jn"><i></i><span>${j.ele} m</span></div>` }) })
-  .bindPopup(`<b>Trail junction · ${j.ele} m</b><br>${j.names.map(niceTrack).join("<br>")}`).addTo(juncLayer));
 // Other DOC huts nearby (not already marked), subtle, with their bunk counts
 const hutLayer = L.layerGroup().addTo(map);
-T.huts.forEach(h => L.marker([h.lat, h.lon], { icon: mkIcon("hut", bunkTag(h.bunks), "sub", "#d6c38f", 13), title: h.name })
-  .bindPopup(`<b>${h.name}</b>${h.bunks ? ` · ${h.bunks} bunks` : ""}<br>${h.type}${h.facilities ? "<br>" + h.facilities : ""}<br>A DOC hut near our route, not one we're using.`).addTo(hutLayer));
+T.huts.forEach(h => L.marker([h.lat, h.lon], { icon: mkIcon("hut", bunkTag(h.bunks, h.ele), "sub", "#d6c38f", 13), title: h.name })
+  .bindPopup(`<b>${h.name}</b>${h.bunks ? ` · ${h.bunks} bunks` : ""}${h.ele ? ` · about ${h.ele} m` : ""}<br>${h.type}${h.facilities ? "<br>" + h.facilities : ""}<br>A DOC hut near our route, not one we're using.`).addTo(hutLayer));
 layersCtl.addOverlay(hutLayer, "Other DOC huts (bunks)");
 layersCtl.addOverlay(peakLayer, "Peaks and heights");
-layersCtl.addOverlay(juncLayer, "Trail junction heights");
 // ---- distance labels in each day's colour: the day's total, and km between milestones (camp / hut / river) ----
 const MILE = {
   d1: ["poronui", "ford_oamaru", "oamaru", "camp1"],
@@ -542,7 +533,7 @@ const syncLabels = () => {
   z >= 9 && z < 13 ? totLabels.addTo(map) : map.removeLayer(totLabels);
   segs.forEach(({ d, m }) => d >= minD ? m.addTo(map) : map.removeLayer(m));
   const c = map.getContainer().classList;
-  c.toggle("zm", z >= 10); c.toggle("zl", z >= 12); c.toggle("zj", z >= 13);
+  c.toggle("zm", z >= 10); c.toggle("zl", z >= 12);
 };
 map.on("zoomend", syncLabels);
 document.querySelectorAll(".legend [data-day]").forEach(e => { const d = DAYS.find(x => x.id === e.dataset.day); e.textContent = `Day ${d.n} · ${T.walk[d.id].km} km`; });
